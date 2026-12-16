@@ -46,6 +46,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.graphics.drawable.toBitmap
+import androidx.core.os.BundleCompat
 import androidx.core.text.HtmlCompat
 import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.R
@@ -70,6 +71,11 @@ import java.io.IOException
  * @author Gerhard Klostermeier
  */
 class MainMenu : AppCompatActivity() {
+
+    private val mActivityResults = registerActivityResults(
+        FILE_CHOOSER_DUMP_FILE,
+        FILE_CHOOSER_KEY_FILE
+    ) { requestCode, resultCode, data -> onResult(requestCode, resultCode, data) }
 
     companion object {
         private val LOG_TAG: String = MainMenu::class.java.simpleName
@@ -136,12 +142,8 @@ class MainMenu : AppCompatActivity() {
             mInfoExternalNfcDialogWasShown = savedInstanceState.getBoolean(
                 "info_external_nfc_dialog_was_shown")
             mHasNoNfc = savedInstanceState.getBoolean("has_no_nfc")
-            mOldIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                savedInstanceState.getParcelable("old_intent", Intent::class.java)
-            } else {
-                @Suppress("DEPRECATION")
-                savedInstanceState.getParcelable("old_intent")
-            }
+            mOldIntent = BundleCompat.getParcelable(
+                savedInstanceState, "old_intent", Intent::class.java)
         }
 
         setContent {
@@ -653,11 +655,11 @@ class MainMenu : AppCompatActivity() {
 
     /**
      * Open a file chooser ([FileChooser]). The
-     * Activity result will be processed in [onActivityResult].
+     * Activity result will be processed in [onResult].
      * If the dump files folder is empty display an additional error
      * message.
      * @see FileChooser
-     * @see onActivityResult
+     * @see onResult
      */
     private fun onOpenTagDumpEditor() {
         val file = Common.getFile(Common.DUMPS_DIR)
@@ -668,15 +670,14 @@ class MainMenu : AppCompatActivity() {
         intent.putExtra(FileChooser.EXTRA_DIR, file.absolutePath)
         intent.putExtra(FileChooser.EXTRA_TITLE, getString(R.string.text_open_dump_title))
         intent.putExtra(FileChooser.EXTRA_BUTTON_TEXT, getString(R.string.action_open_dump_file))
-        @Suppress("DEPRECATION")
-        startActivityForResult(intent, FILE_CHOOSER_DUMP_FILE)
+        mActivityResults.launch(intent, FILE_CHOOSER_DUMP_FILE)
     }
 
     /**
      * Open a file chooser ([FileChooser]). The
-     * Activity result will be processed in [onActivityResult].
+     * Activity result will be processed in [onResult].
      * @see FileChooser
-     * @see onActivityResult
+     * @see onResult
      */
     private fun onOpenKeyEditor() {
         val intent = Intent(this, FileChooser::class.java)
@@ -684,8 +685,7 @@ class MainMenu : AppCompatActivity() {
         intent.putExtra(FileChooser.EXTRA_TITLE, getString(R.string.text_open_key_file_title))
         intent.putExtra(FileChooser.EXTRA_BUTTON_TEXT, getString(R.string.action_open_key_file))
         intent.putExtra(FileChooser.EXTRA_ALLOW_NEW_FILE, true)
-        @Suppress("DEPRECATION")
-        startActivityForResult(intent, FILE_CHOOSER_KEY_FILE)
+        mActivityResults.launch(intent, FILE_CHOOSER_KEY_FILE)
     }
 
     /**
@@ -696,10 +696,7 @@ class MainMenu : AppCompatActivity() {
      * @see onOpenTagDumpEditor
      * @see onOpenKeyEditor
      */
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        @Suppress("DEPRECATION")
-        super.onActivityResult(requestCode, resultCode, data)
+    private fun onResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (resultCode != Activity.RESULT_OK || data == null) {
             return
         }
