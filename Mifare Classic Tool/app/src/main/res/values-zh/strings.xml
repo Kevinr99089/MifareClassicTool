@@ -488,4 +488,61 @@
     <string name="hint_custom_retry_authentication_count">重试次数</string>
     <string name="hint_key">HEX, 每行 6 字节</string>
 
+    <!-- Main menu -->
+    <string name="home_status_ready_title">NFC 已就绪</string>
+    <string name="home_status_ready_desc">可以读写 MIFARE Classic 标签。</string>
+    <string name="home_status_disabled_title">NFC 已关闭</string>
+    <string name="home_status_disabled_desc">请在系统设置中开启 NFC 以读写标签。</string>
+    <string name="home_status_editor_title">离线模式</string>
+    <string name="home_status_editor_desc">读写标签功能已禁用，仍可编辑转储文件和密钥文件。</string>
+    <string name="home_status_external_title">External NFC</string>
+    <string name="home_status_external_desc">通过 \"External NFC\" 应用使用外部读卡器访问标签。</string>
+    <string name="home_status_no_mfc_title">不支持 MIFARE Classic</string>
+    <string name="home_status_no_mfc_desc">此设备的 NFC 控制器不支持 MIFARE Classic。</string>
+    <string name="home_status_no_nfc_title">不支持 NFC</string>
+    <string name="home_status_no_nfc_desc">此设备没有 NFC 读卡器。</string>
+    <string name="home_group_tag">标签</string>
+    <string name="home_read_tag_desc">映射密钥并读取</string>
+    <string name="home_write_tag_desc">写入、克隆或格式化</string>
+    <string name="home_group_files">转储文件和密钥文件</string>
+    <string name="home_group_tools">工具和帮助</string>
+
+    <!-- Compose UI -->
+    <string name="write_tag_safety_notice">写入可能覆盖现有数据。请使用专用测试标签，并先做好备份。</string>
+    <string name="diff_expand_all">全部展开</string>
+    <string name="diff_collapse_all">全部收起</string>
+    <string name="diff_empty_none">没有不同的扇区（或相同的扇区已隐藏）</string>
+    <string name="diff_empty_select">请选择两个要比较的转储文件</string>
+    <string name="diff_empty_hint">请在上方选择转储 1 和转储 2，将逐扇区、逐字节进行比较。</string>
+    <string name="diff_only_in_dump1">仅在转储 1 中</string>
+    <string name="diff_only_in_dump2">仅在转储 2 中</string>
+    <string name="diff_identical">相同</string>
+    <string name="diff_n_changes">%1$d 个不同的块</string>
+    <string name="pref_group_rf_and_auth">射频通信与认证</string>
+    <string name="pref_group_daily_and_keys">常规与密钥文件</string>
+    <string name="pref_group_display_and_ui">外观与语言</string>
+    <string name="pref_custom_sector_count_label">扇区数量（1-40）</string>
+    <string name="pref_retry_auth_count_label">重试次数（1-1000）</string>
+    <string name="pref_uid_format_title">UID 显示格式</string>
+    <string name="pref_uid_format_dialog_title">选择 UID 显示格式</string>
+    <string name="pref_theme_dialog_title">选择主题</string>
+    <string name="pref_language_dialog_title">选择应用语言</string>
+    <string name="home_action_uid_log_desc">已扫描的 UID 历史记录</string>
+    <string name="dialog_clear_uid_log">确定要清除所有 UID 记录吗？此操作无法撤销。</string>
+    <string name="dialog_delete_file">确定要删除“%1$s”吗？此操作无法撤销。</string>
+    <string name="text_file_chooser_empty">点击 + 按钮新建文件</string>
+    <string name="text_dump_files">转储文件</string>
+    <string name="text_key_files">密钥文件</string>
+    <string name="text_choose_file_type">选择文件格式</string>
+    <string name="text_no_ac">没有访问控制条件</string>
+    <string name="text_data_blocks">数据块</string>
+    <string name="text_sector_trailer">扇区尾块</string>
+    <string name="text_new_key_file">新建密钥文件</string>
+    <string name="text_unsaved">未保存</string>
+    <string name="text_key_file_stats">%1$d 行 · %2$d 个密钥</string>
+    <string name="text_uid_log_count">共 %1$d 条记录（最新在前）</string>
+    <string name="action_copy_all">全部复制</string>
+    <string name="action_back">返回</string>
+    <string name="action_more_options">更多选项</string>
+
 </resources>
