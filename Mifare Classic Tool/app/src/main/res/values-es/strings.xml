@@ -588,12 +588,16 @@
     <string name="diff_only_in_dump1">Solo en el dumpeo 1</string>
     <string name="diff_only_in_dump2">Solo en el dumpeo 2</string>
     <string name="diff_identical">Idéntico</string>
-    <string name="diff_n_changes">%1$d bloques diferentes</string>
+    <plurals name="diff_n_changes">
+        <item quantity="one">%1$d bloque diferente</item>
+        <item quantity="many">%1$d de bloques diferentes</item>
+        <item quantity="other">%1$d bloques diferentes</item>
+    </plurals>
     <string name="pref_group_rf_and_auth">Comunicación RF y autenticación</string>
     <string name="pref_group_daily_and_keys">General y archivos de claves</string>
     <string name="pref_group_display_and_ui">Pantalla e idioma</string>
-    <string name="pref_custom_sector_count_label">Número de sectores (1-40)</string>
-    <string name="pref_retry_auth_count_label">Número de reintentos (1-1000)</string>
+    <string name="pref_custom_sector_count_label">Número de sectores (1–40)</string>
+    <string name="pref_retry_auth_count_label">Número de reintentos (1–1000)</string>
     <string name="pref_uid_format_title">Formato de visualización del UID</string>
     <string name="pref_dynamic_colors">Colores dinámicos</string>
     <string name="pref_dynamic_colors_desc">Usar la paleta de colores de tu fondo de pantalla (Android 12+)</string>
@@ -612,7 +616,16 @@
     <string name="text_sector_trailer">Tráiler del sector</string>
     <string name="text_new_key_file">Nuevo archivo de claves</string>
     <string name="text_unsaved">Sin guardar</string>
-    <string name="text_key_file_stats">%1$d líneas · %2$d claves</string>
+    <plurals name="text_key_file_lines">
+        <item quantity="one">%1$d línea</item>
+        <item quantity="many">%1$d de líneas</item>
+        <item quantity="other">%1$d líneas</item>
+    </plurals>
+    <plurals name="text_key_file_keys">
+        <item quantity="one">%1$d clave</item>
+        <item quantity="many">%1$d de claves</item>
+        <item quantity="other">%1$d claves</item>
+    </plurals>
     <string name="text_uid_log_count">Entradas: %1$d (las más recientes primero)</string>
     <string name="action_copy_all">Copiar todo</string>
     <string name="action_back">Atrás</string>
@@ -673,7 +686,7 @@
     <string name="info_no_restore_staging">Error: Sin permiso de restauración en el bloque intermedio</string>
     <string name="info_no_write_key_for_staging">Error: No se encontró ninguna clave con permiso de escritura para el bloque intermedio</string>
     <string name="info_not_bin_data">Error: Los datos deben estar en binario (0/1, múltiplo de 8)</string>
-    <string name="info_not_dec_data">Error: Los datos deben estar en decimal (0-9)</string>
+    <string name="info_not_dec_data">Error: Los datos deben estar en decimal (0–9)</string>
     <string name="info_staging_equal_destination">Error: El bloque intermedio y el de destino no pueden ser el mismo</string>
     <string name="info_staging_sector_trailer_block0">Error: El bloque intermedio no puede ser el tráiler del sector ni el bloque del fabricante</string>
     <string name="info_std_key_overwrite">Error: Los archivos de claves estándar no se pueden sobrescribir</string>

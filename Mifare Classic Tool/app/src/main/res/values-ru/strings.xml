@@ -615,12 +615,17 @@
     <string name="diff_only_in_dump1">Только в дампе 1</string>
     <string name="diff_only_in_dump2">Только в дампе 2</string>
     <string name="diff_identical">Идентично</string>
-    <string name="diff_n_changes">Различающихся блоков: %1$d</string>
+    <plurals name="diff_n_changes">
+        <item quantity="one">%1$d различающийся блок</item>
+        <item quantity="few">%1$d различающихся блока</item>
+        <item quantity="many">%1$d различающихся блоков</item>
+        <item quantity="other">%1$d различающегося блока</item>
+    </plurals>
     <string name="pref_group_rf_and_auth">Радиосвязь и аутентификация</string>
     <string name="pref_group_daily_and_keys">Общие и файлы ключей</string>
     <string name="pref_group_display_and_ui">Внешний вид и язык</string>
-    <string name="pref_custom_sector_count_label">Количество секторов (1-40)</string>
-    <string name="pref_retry_auth_count_label">Количество попыток (1-1000)</string>
+    <string name="pref_custom_sector_count_label">Количество секторов (1–40)</string>
+    <string name="pref_retry_auth_count_label">Количество попыток (1–1000)</string>
     <string name="pref_uid_format_title">Формат отображения UID</string>
     <string name="pref_dynamic_colors">Динамические цвета</string>
     <string name="pref_dynamic_colors_desc">Использовать цветовую палитру обоев (Android 12+)</string>
@@ -639,7 +644,18 @@
     <string name="text_sector_trailer">Трейлер сектора</string>
     <string name="text_new_key_file">Новый файл ключей</string>
     <string name="text_unsaved">Не сохранено</string>
-    <string name="text_key_file_stats">Строк: %1$d · ключей: %2$d</string>
+    <plurals name="text_key_file_lines">
+        <item quantity="one">%1$d строка</item>
+        <item quantity="few">%1$d строки</item>
+        <item quantity="many">%1$d строк</item>
+        <item quantity="other">%1$d строки</item>
+    </plurals>
+    <plurals name="text_key_file_keys">
+        <item quantity="one">%1$d ключ</item>
+        <item quantity="few">%1$d ключа</item>
+        <item quantity="many">%1$d ключей</item>
+        <item quantity="other">%1$d ключа</item>
+    </plurals>
     <string name="text_uid_log_count">Записей: %1$d (сначала новые)</string>
     <string name="action_copy_all">Копировать все</string>
     <string name="action_back">Назад</string>

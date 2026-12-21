@@ -316,7 +316,7 @@
     <string name="info_block_out_of_range">错误：该块不在范围内</string>
     <string name="info_not_hex_data">错误：数据必须为十六进制（0-9, A-F）</string>
     <string name="info_not_bin_data">错误：数据必须为二进制（0/1，长度为 8 的倍数）</string>
-    <string name="info_not_dec_data">错误：数据必须为十进制（0-9）</string>
+    <string name="info_not_dec_data">错误：数据必须为十进制（0–9）</string>
     <string name="info_not_16_byte">错误：数据必须为 16 字节（32 个字符）长</string>
     <string name="info_is_not_vb">错误：非值块。</string>
     <string name="info_block_not_in_sector">错误：该扇区不包含给定数量的块。</string>
@@ -516,12 +516,14 @@
     <string name="diff_only_in_dump1">仅在转储 1 中</string>
     <string name="diff_only_in_dump2">仅在转储 2 中</string>
     <string name="diff_identical">相同</string>
-    <string name="diff_n_changes">%1$d 个不同的块</string>
+    <plurals name="diff_n_changes">
+        <item quantity="other">%1$d 个不同的块</item>
+    </plurals>
     <string name="pref_group_rf_and_auth">射频通信与认证</string>
     <string name="pref_group_daily_and_keys">常规与密钥文件</string>
     <string name="pref_group_display_and_ui">外观与语言</string>
-    <string name="pref_custom_sector_count_label">扇区数量（1-40）</string>
-    <string name="pref_retry_auth_count_label">重试次数（1-1000）</string>
+    <string name="pref_custom_sector_count_label">扇区数量（1–40）</string>
+    <string name="pref_retry_auth_count_label">重试次数（1–1000）</string>
     <string name="pref_uid_format_title">UID 显示格式</string>
     <string name="pref_dynamic_colors">动态取色</string>
     <string name="pref_dynamic_colors_desc">使用壁纸的配色方案（Android 12+）</string>
@@ -540,7 +542,12 @@
     <string name="text_sector_trailer">扇区尾块</string>
     <string name="text_new_key_file">新建密钥文件</string>
     <string name="text_unsaved">未保存</string>
-    <string name="text_key_file_stats">%1$d 行 · %2$d 个密钥</string>
+    <plurals name="text_key_file_lines">
+        <item quantity="other">%1$d 行</item>
+    </plurals>
+    <plurals name="text_key_file_keys">
+        <item quantity="other">%1$d 个密钥</item>
+    </plurals>
     <string name="text_uid_log_count">共 %1$d 条记录（最新在前）</string>
     <string name="action_copy_all">全部复制</string>
     <string name="action_back">返回</string>

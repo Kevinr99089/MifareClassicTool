@@ -355,7 +355,7 @@
     <string name="info_not_bin_data">Error: Data must be in binary
         (0/1, multiple of 8)</string>
     <string name="info_not_dec_data">Error: Data must be in decimal
-        (0-9)</string>
+        (0–9)</string>
     <string name="info_not_16_byte">Error: Data must be 16 bytes
         (32 characters) long</string>
     <string name="info_is_not_vb">Error: Not a value block.</string>
@@ -723,12 +723,15 @@
     <string name="diff_only_in_dump1">Only in Dump 1</string>
     <string name="diff_only_in_dump2">Only in Dump 2</string>
     <string name="diff_identical">Identical</string>
-    <string name="diff_n_changes">%1$d differing blocks</string>
+    <plurals name="diff_n_changes">
+        <item quantity="one">%1$d differing block</item>
+        <item quantity="other">%1$d differing blocks</item>
+    </plurals>
     <string name="pref_group_rf_and_auth">RF Communication &amp; Authentication</string>
     <string name="pref_group_daily_and_keys">General &amp; Key Files</string>
     <string name="pref_group_display_and_ui">Display &amp; Language</string>
-    <string name="pref_custom_sector_count_label">Sector Count (1-40)</string>
-    <string name="pref_retry_auth_count_label">Retry Count (1-1000)</string>
+    <string name="pref_custom_sector_count_label">Sector Count (1–40)</string>
+    <string name="pref_retry_auth_count_label">Retry Count (1–1000)</string>
     <string name="pref_uid_format_title">UID Display Format</string>
     <string name="pref_dynamic_colors">Dynamic colors</string>
     <string name="pref_dynamic_colors_desc">Use the color palette of your wallpaper (Android 12+)</string>
@@ -747,7 +750,14 @@
     <string name="text_sector_trailer">Sector trailer</string>
     <string name="text_new_key_file">New key file</string>
     <string name="text_unsaved">Unsaved</string>
-    <string name="text_key_file_stats">%1$d lines · %2$d keys</string>
+    <plurals name="text_key_file_lines">
+        <item quantity="one">%1$d line</item>
+        <item quantity="other">%1$d lines</item>
+    </plurals>
+    <plurals name="text_key_file_keys">
+        <item quantity="one">%1$d key</item>
+        <item quantity="other">%1$d keys</item>
+    </plurals>
     <string name="text_uid_log_count">Entries: %1$d (newest first)</string>
     <string name="action_copy_all">Copy all</string>
     <string name="action_back">Back</string>
