@@ -355,7 +355,7 @@
     <string name="info_not_bin_data">Error: Data must be in binary
         (0/1, multiple of 8)</string>
     <string name="info_not_dec_data">Error: Data must be in decimal
-        (0-9)</string>
+        (0–9)</string>
     <string name="info_not_16_byte">Error: Data must be 16 bytes
         (32 characters) long</string>
     <string name="info_is_not_vb">Error: Not a value block.</string>
@@ -727,8 +727,8 @@
     <string name="pref_group_rf_and_auth">RF Communication &amp; Authentication</string>
     <string name="pref_group_daily_and_keys">General &amp; Key Files</string>
     <string name="pref_group_display_and_ui">Display &amp; Language</string>
-    <string name="pref_custom_sector_count_label">Sector Count (1-40)</string>
-    <string name="pref_retry_auth_count_label">Retry Count (1-1000)</string>
+    <string name="pref_custom_sector_count_label">Sector Count (1–40)</string>
+    <string name="pref_retry_auth_count_label">Retry Count (1–1000)</string>
     <string name="pref_uid_format_title">UID Display Format</string>
     <string name="pref_dynamic_colors">Dynamic colors</string>
     <string name="pref_dynamic_colors_desc">Use the color palette of your wallpaper (Android 12+)</string>

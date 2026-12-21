@@ -688,8 +688,8 @@
     <string name="pref_group_rf_and_auth">射頻通訊與驗證</string>
     <string name="pref_group_daily_and_keys">一般與金鑰檔案</string>
     <string name="pref_group_display_and_ui">外觀與語言</string>
-    <string name="pref_custom_sector_count_label">磁區數量（1-40）</string>
-    <string name="pref_retry_auth_count_label">重試次數（1-1000）</string>
+    <string name="pref_custom_sector_count_label">磁區數量（1–40）</string>
+    <string name="pref_retry_auth_count_label">重試次數（1–1000）</string>
     <string name="pref_uid_format_title">UID 顯示格式</string>
     <string name="pref_dynamic_colors">動態色彩</string>
     <string name="pref_dynamic_colors_desc">使用桌布的配色（Android 12 以上）</string>
@@ -716,6 +716,6 @@
 
     <!-- Previously untranslated -->
     <string name="action_copy_all_sectors">將所有磁區複製到剪貼簿</string>
-    <string name="info_not_dec_data">錯誤：資料必須為十進位 (0-9)</string>
+    <string name="info_not_dec_data">錯誤：資料必須為十進位 (0–9)</string>
 
 </resources>

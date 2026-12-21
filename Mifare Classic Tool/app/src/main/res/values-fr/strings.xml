@@ -674,8 +674,8 @@
     <string name="pref_group_rf_and_auth">Communication RF et authentification</string>
     <string name="pref_group_daily_and_keys">Général et fichiers de clés</string>
     <string name="pref_group_display_and_ui">Affichage et langue</string>
-    <string name="pref_custom_sector_count_label">Nombre de secteurs (1-40)</string>
-    <string name="pref_retry_auth_count_label">Nombre d\'essais (1-1000)</string>
+    <string name="pref_custom_sector_count_label">Nombre de secteurs (1–40)</string>
+    <string name="pref_retry_auth_count_label">Nombre d\'essais (1–1000)</string>
     <string name="pref_uid_format_title">Format d\'affichage de l\'UID</string>
     <string name="pref_dynamic_colors">Couleurs dynamiques</string>
     <string name="pref_dynamic_colors_desc">Utiliser la palette de couleurs de votre fond d\'écran (Android 12+)</string>
@@ -715,7 +715,7 @@
     <string name="info_no_key_for_staging">Erreur: Aucune clé trouvée pour le bloc intermédiaire</string>
     <string name="info_no_restore_staging">Erreur: Pas de droit de restauration sur le bloc intermédiaire</string>
     <string name="info_no_write_key_for_staging">Erreur: Aucune clé avec droit d\'écriture trouvée pour le bloc intermédiaire</string>
-    <string name="info_not_dec_data">Erreur: La donnée doit être au format décimal (0-9)</string>
+    <string name="info_not_dec_data">Erreur: La donnée doit être au format décimal (0–9)</string>
     <string name="info_staging_equal_destination">Erreur: Le bloc intermédiaire et le bloc de destination ne peuvent pas être identiques</string>
     <string name="info_staging_sector_trailer_block0">Erreur: Le bloc intermédiaire ne peut pas être un trailer de secteur ou le bloc du fabricant</string>
     <string name="info_value_too_small">Erreur: La valeur est trop petite</string>

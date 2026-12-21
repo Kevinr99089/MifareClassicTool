@@ -592,8 +592,8 @@
     <string name="pref_group_rf_and_auth">Comunicación RF y autenticación</string>
     <string name="pref_group_daily_and_keys">General y archivos de claves</string>
     <string name="pref_group_display_and_ui">Pantalla e idioma</string>
-    <string name="pref_custom_sector_count_label">Número de sectores (1-40)</string>
-    <string name="pref_retry_auth_count_label">Número de reintentos (1-1000)</string>
+    <string name="pref_custom_sector_count_label">Número de sectores (1–40)</string>
+    <string name="pref_retry_auth_count_label">Número de reintentos (1–1000)</string>
     <string name="pref_uid_format_title">Formato de visualización del UID</string>
     <string name="pref_dynamic_colors">Colores dinámicos</string>
     <string name="pref_dynamic_colors_desc">Usar la paleta de colores de tu fondo de pantalla (Android 12+)</string>
@@ -673,7 +673,7 @@
     <string name="info_no_restore_staging">Error: Sin permiso de restauración en el bloque intermedio</string>
     <string name="info_no_write_key_for_staging">Error: No se encontró ninguna clave con permiso de escritura para el bloque intermedio</string>
     <string name="info_not_bin_data">Error: Los datos deben estar en binario (0/1, múltiplo de 8)</string>
-    <string name="info_not_dec_data">Error: Los datos deben estar en decimal (0-9)</string>
+    <string name="info_not_dec_data">Error: Los datos deben estar en decimal (0–9)</string>
     <string name="info_staging_equal_destination">Error: El bloque intermedio y el de destino no pueden ser el mismo</string>
     <string name="info_staging_sector_trailer_block0">Error: El bloque intermedio no puede ser el tráiler del sector ni el bloque del fabricante</string>
     <string name="info_std_key_overwrite">Error: Los archivos de claves estándar no se pueden sobrescribir</string>

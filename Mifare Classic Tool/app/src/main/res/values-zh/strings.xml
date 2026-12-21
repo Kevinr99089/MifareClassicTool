@@ -316,7 +316,7 @@
     <string name="info_block_out_of_range">错误：该块不在范围内</string>
     <string name="info_not_hex_data">错误：数据必须为十六进制（0-9, A-F）</string>
     <string name="info_not_bin_data">错误：数据必须为二进制（0/1，长度为 8 的倍数）</string>
-    <string name="info_not_dec_data">错误：数据必须为十进制（0-9）</string>
+    <string name="info_not_dec_data">错误：数据必须为十进制（0–9）</string>
     <string name="info_not_16_byte">错误：数据必须为 16 字节（32 个字符）长</string>
     <string name="info_is_not_vb">错误：非值块。</string>
     <string name="info_block_not_in_sector">错误：该扇区不包含给定数量的块。</string>
@@ -520,8 +520,8 @@
     <string name="pref_group_rf_and_auth">射频通信与认证</string>
     <string name="pref_group_daily_and_keys">常规与密钥文件</string>
     <string name="pref_group_display_and_ui">外观与语言</string>
-    <string name="pref_custom_sector_count_label">扇区数量（1-40）</string>
-    <string name="pref_retry_auth_count_label">重试次数（1-1000）</string>
+    <string name="pref_custom_sector_count_label">扇区数量（1–40）</string>
+    <string name="pref_retry_auth_count_label">重试次数（1–1000）</string>
     <string name="pref_uid_format_title">UID 显示格式</string>
     <string name="pref_dynamic_colors">动态取色</string>
     <string name="pref_dynamic_colors_desc">使用壁纸的配色方案（Android 12+）</string>
