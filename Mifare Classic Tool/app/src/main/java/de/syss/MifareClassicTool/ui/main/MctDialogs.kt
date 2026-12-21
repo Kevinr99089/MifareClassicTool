@@ -61,7 +61,6 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -203,7 +202,6 @@ fun MctDialogText(message: CharSequence) {
  * @param message The message (styled text or HTML).
  * @param buttons The buttons of the dialog.
  * @param onDismissRequest Invoked on back press or outside tap.
- * @param testTag Test tag of the dialog.
  * @param icon Optional icon.
  * @param iconTint Tint of the icon. Use [Color.Unspecified] for colored icons.
  * @param extraContent Optional content shown below the message.
@@ -214,7 +212,6 @@ fun MctMessageDialog(
     message: CharSequence,
     buttons: List<MctDialogButton>,
     onDismissRequest: () -> Unit,
-    testTag: String,
     icon: Painter? = null,
     iconTint: Color = MaterialTheme.colorScheme.primary,
     extraContent: (@Composable () -> Unit)? = null
@@ -224,7 +221,6 @@ fun MctMessageDialog(
         onDismissRequest = onDismissRequest,
         shape = RoundedCornerShape(24.dp),
         containerColor = MaterialTheme.colorScheme.surface,
-        modifier = Modifier.testTag(testTag),
         icon = icon?.let {
             {
                 Icon(
@@ -263,7 +259,6 @@ fun MctMessageDialog(
                     val buttonModifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 44.dp)
-                        .testTag("btn_dialog_${button.labelRes}")
                     if (button.style == MctDialogButtonStyle.Primary) {
                         Button(
                             onClick = button.onClick,
@@ -317,7 +312,6 @@ fun MctMessageDialog(
  * @param messageHtml Message, may contain HTML markup.
  * @param buttons The buttons of the dialog.
  * @param onDismissRequest Invoked on back press or outside tap.
- * @param testTag Test tag of the dialog.
  * @param iconRes Optional icon.
  */
 @Composable
@@ -326,7 +320,6 @@ fun MctMessageDialog(
     messageHtml: CharSequence,
     buttons: List<MctDialogButton>,
     onDismissRequest: () -> Unit,
-    testTag: String,
     @DrawableRes iconRes: Int? = null
 ) {
     MctMessageDialog(
@@ -334,7 +327,6 @@ fun MctMessageDialog(
         message = messageHtml,
         buttons = buttons,
         onDismissRequest = onDismissRequest,
-        testTag = testTag,
         icon = iconRes?.let { painterResource(it) }
     )
 }
@@ -355,8 +347,7 @@ fun MctDialogCheckbox(
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = 8.dp)
-            .toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange)
-            .testTag("check_dialog_$labelRes"),
+            .toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Checkbox(checked = checked, onCheckedChange = null)
@@ -390,7 +381,6 @@ fun MctDonateDialog(
             MctDialogButton(R.string.action_ok, MctDialogButtonStyle.Primary, onDismissRequest)
         ),
         onDismissRequest = onDismissRequest,
-        testTag = "dialog_donate",
         icon = icon,
         extraContent = {
             MctDialogCheckbox(

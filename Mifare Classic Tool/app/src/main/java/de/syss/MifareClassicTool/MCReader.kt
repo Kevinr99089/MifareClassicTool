@@ -359,9 +359,9 @@ class MCReader private constructor(private val mMFC: MifareClassic) {
             // At least one key found. Add key(s).
             mKeyMap?.put(mKeyMapStatus, arrayOf(Common.hex2Bytes(keyA), Common.hex2Bytes(keyB)))
             // Key reuse is very likely, so try the found keys first or,
-            // if a all all-0 key is present, second.
+            // if an all-0 key is present, second.
             // The all-F key has to be tested always first if there
-            // is a all-0 key in the key file, because of a bug in
+            // is an all-0 key in the key file, because of a bug in
             // some tags and/or devices.
             // https://github.com/ikarus23/MifareClassicTool/issues/66
             if (keysWithOrder.size > 2) {
@@ -651,7 +651,7 @@ class MCReader private constructor(private val mMFC: MifareClassic) {
         val keysWithOrder = ArrayList(keys)
         if (mHasAllZeroKey) {
             // NOTE: The all-F key has to be tested always first if there
-            // is a all-0 key in the key file, because of a bug in
+            // is an all-0 key in the key file, because of a bug in
             // some tags and/or devices.
             // https://github.com/ikarus23/MifareClassicTool/issues/66
             keysWithOrder.remove(DEFAULT_KEY)

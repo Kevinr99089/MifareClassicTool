@@ -33,7 +33,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -117,7 +116,6 @@ fun ImportExportScreen(
             // 1. Dump Files
             MctSectionCard(
                 title = stringResource(R.string.text_dump_files),
-                modifier = Modifier.testTag("card_dump_operations")
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -128,7 +126,6 @@ fun ImportExportScreen(
                         modifier = Modifier
                             .weight(1f)
                             .height(50.dp)
-                            .testTag("btn_import_dump")
                     ) {
                         Text(text = stringResource(R.string.action_import_dump))
                     }
@@ -138,7 +135,6 @@ fun ImportExportScreen(
                         modifier = Modifier
                             .weight(1f)
                             .height(50.dp)
-                            .testTag("btn_export_dump")
                     ) {
                         Text(text = stringResource(R.string.action_export_dump))
                     }
@@ -148,7 +144,6 @@ fun ImportExportScreen(
             // 2. Key Files
             MctSectionCard(
                 title = stringResource(R.string.text_key_files),
-                modifier = Modifier.testTag("card_key_operations")
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -159,7 +154,6 @@ fun ImportExportScreen(
                         modifier = Modifier
                             .weight(1f)
                             .height(50.dp)
-                            .testTag("btn_import_keys")
                     ) {
                         Text(text = stringResource(R.string.action_import_keys))
                     }
@@ -169,7 +163,6 @@ fun ImportExportScreen(
                         modifier = Modifier
                             .weight(1f)
                             .height(50.dp)
-                            .testTag("btn_export_keys")
                     ) {
                         Text(text = stringResource(R.string.action_export_keys))
                     }
@@ -179,14 +172,12 @@ fun ImportExportScreen(
             // 3. Backup All
             MctSectionCard(
                 title = stringResource(R.string.action_backup_all),
-                modifier = Modifier.testTag("card_backup_operations")
             ) {
                 OutlinedButton(
                     onClick = onBackupAllClick,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(50.dp)
-                        .testTag("btn_backup_all")
                 ) {
                     Text(text = stringResource(R.string.action_backup_all))
                 }
@@ -195,8 +186,7 @@ fun ImportExportScreen(
             // 4. Instructions
             Card(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("card_instructions"),
+                    .fillMaxWidth(),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant
                 )
@@ -223,7 +213,6 @@ fun ImportExportScreen(
                 DumpFormatChoice.BIN to stringResource(R.string.action_file_type_mdf_bin),
                 DumpFormatChoice.EML to stringResource(R.string.action_file_type_eml)
             ),
-            testTagPrefix = "format_dump",
             onDismiss = { showImportDumpDialog = false },
             onSelect = { format ->
                 showImportDumpDialog = false
@@ -240,7 +229,6 @@ fun ImportExportScreen(
                 KeysFormatChoice.KEYS to stringResource(R.string.action_file_type_keys),
                 KeysFormatChoice.BIN to stringResource(R.string.action_file_type_bin)
             ),
-            testTagPrefix = "format_keys",
             onDismiss = { showImportKeysDialog = false },
             onSelect = { format ->
                 showImportKeysDialog = false
@@ -260,7 +248,6 @@ fun ImportExportScreen(
                     DumpFormatChoice.BIN to stringResource(R.string.action_file_type_mdf_bin),
                     DumpFormatChoice.EML to stringResource(R.string.action_file_type_eml)
                 ),
-                testTagPrefix = "format_export_dump",
                 onDismiss = {
                     pendingExport = null
                     onExportDialogDismissed()
@@ -277,7 +264,6 @@ fun ImportExportScreen(
                     KeysFormatChoice.KEYS to stringResource(R.string.action_file_type_keys),
                     KeysFormatChoice.BIN to stringResource(R.string.action_file_type_bin)
                 ),
-                testTagPrefix = "format_export_keys",
                 onDismiss = {
                     pendingExport = null
                     onExportDialogDismissed()
@@ -294,14 +280,12 @@ fun ImportExportScreen(
 /**
  * File format dialog (Material 3) used for importing and exporting.
  *
- * The test tag of each option is "<testTagPrefix>_<enum name>", e.g. "format_dump_JSON"
  * or "format_export_keys_BIN".
  */
 @Composable
 private fun <T : Enum<T>> FormatSelectionDialog(
     title: String,
     options: List<Pair<T, String>>,
-    testTagPrefix: String,
     onDismiss: () -> Unit,
     onSelect: (T) -> Unit
 ) {
@@ -316,8 +300,7 @@ private fun <T : Enum<T>> FormatSelectionDialog(
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable(role = Role.Button) { onSelect(value) }
-                            .testTag("${testTagPrefix}_${value.name}"),
+                            .clickable(role = Role.Button) { onSelect(value) },
                         shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                         border = BorderStroke(

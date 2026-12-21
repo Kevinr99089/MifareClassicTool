@@ -4,11 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,7 +21,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -64,8 +61,7 @@ fun ValueBlocksToIntScreen(
             ) {
                 Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("empty_vb_card"),
+                        .fillMaxWidth(),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant
                     )
@@ -87,14 +83,12 @@ fun ValueBlocksToIntScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .testTag("list_value_blocks"),
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 items(items) { item ->
                     MctSectionCard(
                         title = item.posLabel,
-                        modifier = Modifier.testTag("card_vb_${item.posLabel}")
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -134,12 +128,10 @@ fun ValueBlocksToIntScreen(
                                     fontFamily = FontFamily.Monospace,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.testTag("text_resolved_int_${item.posLabel}")
                                 )
                             }
                             TextButton(
                                 onClick = { onCopyInt(item.intResolved) },
-                                modifier = Modifier.testTag("btn_copy_${item.posLabel}")
                             ) {
                                 Text(text = stringResource(R.string.text_copy))
                             }

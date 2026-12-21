@@ -18,7 +18,6 @@
 package de.syss.MifareClassicTool.Activities
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.content.Intent
 import android.nfc.tech.MifareClassic
 import android.os.Bundle
@@ -281,7 +280,6 @@ class CloneUidTool : BasicActivity() {
                 }
             ),
             onDismissRequest = { cancelBlock0() },
-            testTag = "dialog_block0_warning",
             iconRes = R.drawable.ic_status_alert
         )
     }

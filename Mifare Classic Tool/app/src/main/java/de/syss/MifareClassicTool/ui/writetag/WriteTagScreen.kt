@@ -38,7 +38,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -183,7 +182,6 @@ fun WriteTagScreen(
         modifier = Modifier
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.safeDrawing)
-            .testTag("write_tag_screen")
     ) {
         WriteTagShell(onBackClick = onBackClick)
 
@@ -192,8 +190,7 @@ fun WriteTagScreen(
                 .weight(1f)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp)
-                .testTag("write_tag_form"),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             WriteModeCard(
@@ -207,7 +204,6 @@ fun WriteTagScreen(
                     label = stringResource(R.string.text_sector),
                     value = state.blockSector,
                     onValueChange = { onFieldChange(WriteField.BLOCK_SECTOR, it) },
-                    testTag = "field_write_tag_sector",
                     hint = stringResource(R.string.text_starting_at_0),
                     numeric = true,
                     maxLength = 2
@@ -216,7 +212,6 @@ fun WriteTagScreen(
                     label = stringResource(R.string.text_block),
                     value = state.blockNumber,
                     onValueChange = { onFieldChange(WriteField.BLOCK_NUMBER, it) },
-                    testTag = "field_write_tag_block",
                     hint = stringResource(R.string.text_starting_at_0),
                     numeric = true,
                     maxLength = 2
@@ -230,13 +225,11 @@ fun WriteTagScreen(
                     value = state.blockData,
                     onValueChange = { onFieldChange(WriteField.BLOCK_DATA, it) },
                     placeholder = stringResource(R.string.hint_hex_16_byte),
-                    testTag = "field_write_tag_data"
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 MctActionButton(
                     text = stringResource(R.string.action_write_block),
                     onClick = onWriteBlockClick,
-                    testTag = "btn_write_tag_block"
                 )
             }
 
@@ -259,27 +252,23 @@ fun WriteTagScreen(
                         stringResource(R.string.action_write_full_dump)
                     },
                     onClick = onWriteDumpClick,
-                    testTag = "btn_write_tag_dump"
                 )
                 CheckRow(
                     label = stringResource(R.string.action_show_options),
                     checked = state.dumpOptionsVisible,
                     onCheckedChange = onDumpOptionsToggle,
-                    testTag = "check_write_tag_dump_options"
                 )
                 if (state.dumpOptionsVisible) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(start = 16.dp)
-                            .testTag("write_tag_dump_options"),
+                            .padding(start = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(
                                 checked = state.staticAcEnabled,
                                 onCheckedChange = onStaticAcEnabledChange,
-                                modifier = Modifier.testTag("check_write_tag_static_ac")
                             )
                             Text(
                                 text = stringResource(R.string.action_static_ac),
@@ -288,20 +277,17 @@ fun WriteTagScreen(
                             Spacer(modifier = Modifier.weight(1f))
                             InfoIconButton(
                                 onClick = onStaticAcInfoClick,
-                                testTag = "btn_write_tag_static_ac_info"
                             )
                         }
                         MctMonospaceField(
                             value = state.staticAc,
                             onValueChange = { onFieldChange(WriteField.STATIC_AC, it) },
                             placeholder = stringResource(R.string.text_static_ac_default),
-                            testTag = "field_write_tag_static_ac"
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(
                                 checked = state.writeManufBlock,
                                 onCheckedChange = onWriteManufChange,
-                                modifier = Modifier.testTag("check_write_tag_write_manuf")
                             )
                             Text(
                                 text = stringResource(R.string.action_write_mfid),
@@ -310,7 +296,6 @@ fun WriteTagScreen(
                             Spacer(modifier = Modifier.weight(1f))
                             InfoIconButton(
                                 onClick = onWriteManufInfoClick,
-                                testTag = "btn_write_tag_write_manuf_info"
                             )
                         }
                     }
@@ -327,7 +312,6 @@ fun WriteTagScreen(
                 MctActionButton(
                     text = stringResource(R.string.action_open_clone_uid_tool),
                     onClick = onCloneUidClick,
-                    testTag = "btn_write_tag_clone_uid"
                 )
             }
 
@@ -346,7 +330,6 @@ fun WriteTagScreen(
                 MctActionButton(
                     text = stringResource(R.string.action_factory_format),
                     onClick = onFactoryFormatClick,
-                    testTag = "btn_write_tag_factory_format"
                 )
             }
 
@@ -365,7 +348,6 @@ fun WriteTagScreen(
                     label = stringResource(R.string.text_sector),
                     value = state.vbSector,
                     onValueChange = { onFieldChange(WriteField.VB_SECTOR, it) },
-                    testTag = "field_write_tag_vb_sector",
                     hint = stringResource(R.string.text_starting_at_0),
                     numeric = true,
                     maxLength = 2
@@ -374,7 +356,6 @@ fun WriteTagScreen(
                     label = stringResource(R.string.text_block),
                     value = state.vbBlock,
                     onValueChange = { onFieldChange(WriteField.VB_BLOCK, it) },
-                    testTag = "field_write_tag_vb_block",
                     hint = stringResource(R.string.text_starting_at_0),
                     numeric = true,
                     maxLength = 2
@@ -383,7 +364,6 @@ fun WriteTagScreen(
                     label = stringResource(R.string.text_value),
                     value = state.vbValue,
                     onValueChange = { onFieldChange(WriteField.VB_VALUE, it) },
-                    testTag = "field_write_tag_vb_value",
                     numeric = true,
                     maxLength = 10
                 )
@@ -391,7 +371,6 @@ fun WriteTagScreen(
                     RadioButton(
                         selected = state.vbIncrease,
                         onClick = { onIncreaseChange(true) },
-                        modifier = Modifier.testTag("radio_write_tag_increment")
                     )
                     Text(
                         text = stringResource(R.string.text_increment),
@@ -402,7 +381,6 @@ fun WriteTagScreen(
                     RadioButton(
                         selected = !state.vbIncrease,
                         onClick = { onIncreaseChange(false) },
-                        modifier = Modifier.testTag("radio_write_tag_decrement")
                     )
                     Text(
                         text = stringResource(R.string.text_decrement),
@@ -413,7 +391,6 @@ fun WriteTagScreen(
                 MctActionButton(
                     text = stringResource(R.string.action_write_value_block),
                     onClick = onWriteValueClick,
-                    testTag = "btn_write_tag_value_block"
                 )
             }
 
@@ -445,7 +422,6 @@ fun WriteTagScreen(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .testTag("field_write_tag_vtr_staging_sector")
                     )
                     OutlinedTextField(
                         value = state.vtrStagingBlock,
@@ -458,7 +434,6 @@ fun WriteTagScreen(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .testTag("field_write_tag_vtr_staging_block")
                     )
                 }
                 Text(
@@ -478,7 +453,6 @@ fun WriteTagScreen(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .testTag("field_write_tag_vtr_dest_sector")
                     )
                     OutlinedTextField(
                         value = state.vtrDestBlock,
@@ -491,7 +465,6 @@ fun WriteTagScreen(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .testTag("field_write_tag_vtr_dest_block")
                     )
                 }
                 Text(
@@ -511,7 +484,6 @@ fun WriteTagScreen(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(2f)
-                            .testTag("field_write_tag_vtr_value")
                     )
                     OutlinedTextField(
                         value = state.vtrAddress,
@@ -523,14 +495,12 @@ fun WriteTagScreen(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .testTag("field_write_tag_vtr_address")
                     )
                 }
                 Spacer(modifier = Modifier.height(12.dp))
                 MctActionButton(
                     text = stringResource(R.string.action_write_value_block_transfer_restore),
                     onClick = onTransferRestoreClick,
-                    testTag = "btn_write_tag_transfer_restore"
                 )
             }
         }
@@ -576,8 +546,7 @@ private fun WriteModeCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(enabled = enabled) { onModeChange(mode) }
-                    .testTag("radio_write_tag_mode_${mode.tag}"),
+                    .clickable(enabled = enabled) { onModeChange(mode) },
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 RadioButton(
@@ -603,8 +572,7 @@ private fun WriteModeCard(
                 )
                 Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("write_tag_content_${mode.tag}"),
+                        .fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     content()
@@ -619,7 +587,6 @@ private fun WriteFieldRow(
     label: String,
     value: String,
     onValueChange: (String) -> Unit,
-    testTag: String,
     hint: String = "",
     numeric: Boolean,
     maxLength: Int
@@ -644,7 +611,6 @@ private fun WriteFieldRow(
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier
                 .weight(1f)
-                .testTag(testTag)
         )
     }
 }
@@ -654,7 +620,6 @@ private fun CheckRow(
     label: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    testTag: String
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -663,17 +628,15 @@ private fun CheckRow(
         Checkbox(
             checked = checked,
             onCheckedChange = onCheckedChange,
-            modifier = Modifier.testTag(testTag)
         )
         Text(text = label, style = MaterialTheme.typography.bodyLarge)
     }
 }
 
 @Composable
-private fun InfoIconButton(onClick: () -> Unit, testTag: String) {
+private fun InfoIconButton(onClick: () -> Unit) {
     IconButton(
         onClick = onClick,
-        modifier = Modifier.testTag(testTag)
     ) {
         Image(
             painter = painterResource(R.drawable.ic_help_info),
@@ -696,7 +659,6 @@ private fun WriteProgressDialog(progress: WriteProgress) {
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surfaceVariant,
-            modifier = Modifier.testTag("write_tag_progress_dialog")
         ) {
             Column(modifier = Modifier.padding(24.dp)) {
                 Text(
@@ -711,13 +673,11 @@ private fun WriteProgressDialog(progress: WriteProgress) {
                         progress = progress.current.toFloat() / progress.total.coerceAtLeast(1),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .testTag("write_tag_progress")
                     )
                 } else {
                     LinearProgressIndicator(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .testTag("write_tag_progress")
                     )
                 }
                 Spacer(modifier = Modifier.height(12.dp))
@@ -729,7 +689,6 @@ private fun WriteProgressDialog(progress: WriteProgress) {
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.testTag("write_tag_progress_message")
                 )
             }
         }
@@ -821,7 +780,6 @@ private fun WriteTagDialogHost(
                 Column(
                     modifier = Modifier
                         .verticalScroll(rememberScrollState())
-                        .testTag("write_tag_issues_list")
                 ) {
                     Text(
                         text = stringResource(R.string.dialog_write_issues),
@@ -880,7 +838,6 @@ private fun WriteTagDialogHost(
                 Column(
                     modifier = Modifier
                         .verticalScroll(rememberScrollState())
-                        .testTag("write_tag_sector_chooser")
                 ) {
                     Text(
                         text = stringResource(R.string.dialog_write_sectors),

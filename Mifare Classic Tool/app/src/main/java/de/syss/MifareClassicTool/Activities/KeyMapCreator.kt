@@ -20,7 +20,6 @@ package de.syss.MifareClassicTool.Activities
 import android.app.Activity
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper

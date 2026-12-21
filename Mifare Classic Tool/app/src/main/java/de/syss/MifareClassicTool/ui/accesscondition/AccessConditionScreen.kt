@@ -1,6 +1,5 @@
 package de.syss.MifareClassicTool.ui.accesscondition
 
-import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -66,7 +64,6 @@ fun AccessConditionScreen(
     val resources = LocalResources.current
     var acText by remember { mutableStateOf("") }
     var isKeyBReadable by remember { mutableStateOf(true) }
-    var wasKeyBReadable by remember { mutableStateOf(false) }
 
     // mACMatrix: 3 rows (C1-C3) x 4 columns (Blocks 0-2, Block 3 Sector Trailer)
     var acMatrix by remember {
@@ -79,17 +76,13 @@ fun AccessConditionScreen(
         )
     }
 
-    val getResourceForAccessCondition = { prefix: String, rowNr: Int ->
-        resources.getIdentifier(prefix + rowNr, "string", context.packageName)
-    }
-
     val getResourceForSectorTrailer = { rowNr: Int ->
-        getResourceForAccessCondition("ac_sector_trailer_", rowNr)
+        SECTOR_TRAILER_ACS.getOrElse(rowNr) { 0 }
     }
 
     val getResourceForDataBlock = { rowNr: Int, keyBReadable: Boolean ->
-        val prefix = if (keyBReadable) "ac_data_block_no_keyb_" else "ac_data_block_"
-        getResourceForAccessCondition(prefix, rowNr)
+        val acs = if (keyBReadable) DATA_BLOCK_NO_KEY_B_ACS else DATA_BLOCK_ACS
+        acs.getOrElse(rowNr) { 0 }
     }
 
     val acRowNrToACBits = { rowNr: Int, isSectorTrailer: Boolean, keyBReadable: Boolean ->
@@ -229,7 +222,6 @@ fun AccessConditionScreen(
             // AC Hex Card
             MctSectionCard(
                 title = stringResource(R.string.text_ac),
-                modifier = Modifier.testTag("ac_hex_card")
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -239,8 +231,7 @@ fun AccessConditionScreen(
                         value = acText,
                         onValueChange = { if (it.length <= 6) acText = it.uppercase(Locale.ROOT) },
                         modifier = Modifier
-                            .weight(1f)
-                            .testTag("ac_input"),
+                            .weight(1f),
                         placeholder = { Text(text = stringResource(R.string.hint_hex_3_byte)) },
                         singleLine = true,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(
@@ -264,8 +255,7 @@ fun AccessConditionScreen(
                             }
                         },
                         modifier = Modifier
-                            .size(48.dp)
-                            .testTag("ac_paste_button"),
+                            .size(48.dp),
                         colors = IconButtonDefaults.filledIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -286,8 +276,7 @@ fun AccessConditionScreen(
                         },
                         enabled = acText.isNotEmpty(),
                         modifier = Modifier
-                            .size(48.dp)
-                            .testTag("ac_copy_button"),
+                            .size(48.dp),
                         colors = IconButtonDefaults.filledIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -314,7 +303,6 @@ fun AccessConditionScreen(
                     modifier = Modifier
                         .weight(1f)
                         .height(52.dp)
-                        .testTag("decode_button")
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_downward),
@@ -334,7 +322,6 @@ fun AccessConditionScreen(
                     modifier = Modifier
                         .weight(1f)
                         .height(52.dp)
-                        .testTag("encode_button")
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_upward),
@@ -355,13 +342,11 @@ fun AccessConditionScreen(
             // Sector Trailer (Block 3) Card
             MctSectionCard(
                 title = stringResource(R.string.text_step_1_sector_trailer),
-                modifier = Modifier.testTag("sector_trailer_card")
             ) {
                 OutlinedButton(
                     onClick = { activeBlockDialogIndex = 3 },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("block_3_button")
                 ) {
                     Text(
                         text = blockTexts.getOrElse(3) { "--" },
@@ -375,7 +360,6 @@ fun AccessConditionScreen(
             // Data Blocks (0, 1, 2) Card
             MctSectionCard(
                 title = stringResource(R.string.text_step_2_data_blocks),
-                modifier = Modifier.testTag("data_blocks_card")
             ) {
                 for (bIndex in 0..2) {
                     Text(
@@ -388,7 +372,6 @@ fun AccessConditionScreen(
                         onClick = { activeBlockDialogIndex = bIndex },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .testTag("block_${bIndex}_button")
                     ) {
                         Text(
                             text = blockTexts.getOrElse(bIndex) { "--" },
@@ -506,3 +489,22 @@ fun AccessConditionScreen(
         )
     }
 }
+
+private val SECTOR_TRAILER_ACS = intArrayOf(
+    R.string.ac_sector_trailer_0, R.string.ac_sector_trailer_1,
+    R.string.ac_sector_trailer_2, R.string.ac_sector_trailer_3,
+    R.string.ac_sector_trailer_4, R.string.ac_sector_trailer_5,
+    R.string.ac_sector_trailer_6, R.string.ac_sector_trailer_7
+)
+
+private val DATA_BLOCK_ACS = intArrayOf(
+    R.string.ac_data_block_0, R.string.ac_data_block_1,
+    R.string.ac_data_block_2, R.string.ac_data_block_3,
+    R.string.ac_data_block_4, R.string.ac_data_block_5,
+    R.string.ac_data_block_6, R.string.ac_data_block_7
+)
+
+private val DATA_BLOCK_NO_KEY_B_ACS = intArrayOf(
+    R.string.ac_data_block_no_keyb_0, R.string.ac_data_block_no_keyb_1,
+    R.string.ac_data_block_no_keyb_2, R.string.ac_data_block_no_keyb_3
+)

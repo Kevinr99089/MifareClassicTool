@@ -31,7 +31,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -115,13 +114,11 @@ fun KeyMapCreatorScreen(
                         progress = if (state.progressMax <= 0) 0f else state.progress.toFloat() / state.progressMax,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .testTag("progress_key_map")
                     )
                     if (state.statusMessage.isNotBlank()) {
                         Text(
                             text = state.statusMessage,
                             style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.testTag("text_key_map_status")
                         )
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -133,7 +130,6 @@ fun KeyMapCreatorScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .heightIn(min = 48.dp)
-                                .testTag("btn_cancel_key_map")
                         ) {
                             Text(
                                 text = stringResource(R.string.action_cancel),
@@ -147,7 +143,6 @@ fun KeyMapCreatorScreen(
                             modifier = Modifier
                                 .weight(2f)
                                 .heightIn(min = 48.dp)
-                                .testTag("btn_create_key_map")
                         ) {
                             Text(
                                 text = state.createButtonText.ifBlank { stringResource(R.string.action_create_key_map) },
@@ -165,8 +160,7 @@ fun KeyMapCreatorScreen(
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp)
-                .testTag("key_map_creator_screen"),
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             MctSectionCard(title = stringResource(R.string.text_sector_range)) {
@@ -179,12 +173,10 @@ fun KeyMapCreatorScreen(
                         text = state.sectorRange,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.testTag("text_sector_range")
                     )
                     OutlinedButton(
                         onClick = onChangeRangeClick,
                         enabled = state.sectorChooserEnabled && !state.scanning,
-                        modifier = Modifier.testTag("btn_change_sector_range")
                     ) {
                         Text(stringResource(R.string.action_change))
                     }
@@ -196,25 +188,22 @@ fun KeyMapCreatorScreen(
                     OutlinedButton(
                         onClick = onSelectAll,
                         enabled = !state.scanning,
-                        modifier = Modifier.testTag("btn_select_all_keys")
                     ) {
                         Text(stringResource(R.string.action_select_all))
                     }
                     OutlinedButton(
                         onClick = onSelectNone,
                         enabled = !state.scanning,
-                        modifier = Modifier.testTag("btn_select_none_keys")
                     ) {
                         Text(stringResource(R.string.action_select_none))
                     }
                 }
-                Column(modifier = Modifier.testTag("list_key_files")) {
+                Column {
                     for (file in state.keyFiles) {
                         key(file.name) {
                             Row(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("key_file_${file.name}"),
+                                    .fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Checkbox(
@@ -242,34 +231,31 @@ fun KeyMapCreatorScreen(
                         value = state.rangeFrom,
                         onValueChange = onRangeFromChange,
                         placeholder = stringResource(R.string.text_from),
-                        testTag = "field_range_from",
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                     )
                     MctMonospaceField(
                         value = state.rangeTo,
                         onValueChange = onRangeToChange,
                         placeholder = stringResource(R.string.text_to),
-                        testTag = "field_range_to",
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                     )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(
                             checked = state.saveRangeAsDefault,
                             onCheckedChange = onSaveRangeDefaultChange,
-                            modifier = Modifier.testTag("check_save_range_default")
                         )
                         Text(stringResource(R.string.action_save_as_default))
                     }
                 }
             },
             confirmButton = {
-                TextButton(onClick = onConfirmRange, modifier = Modifier.testTag("btn_confirm_range")) {
+                TextButton(onClick = onConfirmRange) {
                     Text(stringResource(R.string.action_ok))
                 }
             },
             dismissButton = {
                 Row {
-                    TextButton(onClick = onReadAllSectors, modifier = Modifier.testTag("btn_read_all_sectors")) {
+                    TextButton(onClick = onReadAllSectors) {
                         Text(stringResource(R.string.action_read_all_sectors))
                     }
                     TextButton(onClick = onDismissRange) {

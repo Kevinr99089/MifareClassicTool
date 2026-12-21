@@ -26,7 +26,6 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Animatable
 import android.os.SystemClock
 import androidx.compose.material3.Icon
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -54,7 +53,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.HorizontalDivider
@@ -62,7 +60,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
@@ -81,7 +78,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -120,7 +116,6 @@ fun MctTopAppBar(
             if (onBackClick != null) {
                 IconButton(
                     onClick = onBackClick,
-                    modifier = Modifier.testTag("top_bar_back")
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_back),
@@ -204,7 +199,6 @@ fun MctSettingItem(
     valueText: String? = null,
     onClick: (() -> Unit)? = null,
     enabled: Boolean = true,
-    testTag: String = "",
     titleTrailingContent: (@Composable () -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null
 ) {
@@ -220,8 +214,7 @@ fun MctSettingItem(
         modifier = Modifier
             .fillMaxWidth()
             .then(clickableModifier)
-            .padding(horizontal = 14.dp, vertical = 9.dp)
-            .testTag(testTag),
+            .padding(horizontal = 14.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) {
@@ -317,7 +310,6 @@ fun MctSwitchItem(
     icon: Painter? = null,
     iconTint: Color? = null,
     enabled: Boolean = true,
-    testTag: String = "",
     onInfoClick: (() -> Unit)? = null
 ) {
     MctSettingItem(
@@ -327,7 +319,6 @@ fun MctSwitchItem(
         iconTint = iconTint,
         enabled = enabled,
         onClick = if (enabled) { { onCheckedChange(!checked) } } else null,
-        testTag = testTag,
         titleTrailingContent = if (onInfoClick != null) {
             {
                 Box(
@@ -369,14 +360,12 @@ fun MctSelectionItem(
     description: String? = null,
     selected: Boolean,
     onClick: () -> Unit,
-    testTag: String = ""
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-            .testTag(testTag),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         RadioButton(
@@ -553,7 +542,6 @@ fun MctActionButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     iconPainter: Painter? = null,
-    testTag: String = ""
 ) {
     Button(
         onClick = onClick,
@@ -566,7 +554,6 @@ fun MctActionButton(
         modifier = modifier
             .fillMaxWidth()
             .height(50.dp)
-            .testTag(testTag)
     ) {
         if (iconPainter != null) {
             Image(
@@ -600,7 +587,6 @@ fun MctMonospaceField(
     actionDescription: String? = null,
     onActionClick: (() -> Unit)? = null,
     actionEnabled: Boolean = true,
-    testTag: String = "",
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default
 ) {
@@ -612,8 +598,7 @@ fun MctMonospaceField(
             value = value,
             onValueChange = onValueChange,
             modifier = Modifier
-                .weight(1f)
-                .testTag(testTag),
+                .weight(1f),
             readOnly = readOnly,
             placeholder = { Text(text = placeholder) },
             singleLine = true,
@@ -636,8 +621,7 @@ fun MctMonospaceField(
                 enabled = actionEnabled,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier
-                    .size(52.dp)
-                    .testTag("${testTag}_action"),
+                    .size(52.dp),
                 colors = IconButtonDefaults.filledIconButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -740,7 +724,6 @@ fun MctSelectionDialog(
                             onSelect(index)
                             onDismissRequest()
                         },
-                        testTag = "dialog_option_$index"
                     )
                     if (index < options.size - 1) {
                         HorizontalDivider(

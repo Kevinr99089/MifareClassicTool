@@ -422,7 +422,6 @@ class MainMenu : AppCompatActivity() {
                     title = getString(R.string.dialog_first_run_title),
                     message = getText(R.string.dialog_first_run),
                     icon = alertIcon,
-                    testTag = "dialog_first_run",
                     buttons = listOf(
                         MctDialogButton(R.string.action_ok, MctDialogButtonStyle.Primary, onCancel)
                     ),
@@ -433,7 +432,6 @@ class MainMenu : AppCompatActivity() {
                 title = getString(R.string.dialog_no_mfc_support_device_title),
                 message = getText(R.string.dialog_no_mfc_support_device),
                 icon = alertIcon,
-                testTag = "dialog_no_mfc_support",
                 buttons = listOf(
                     MctDialogButton(R.string.action_editor_only,
                         MctDialogButtonStyle.Primary) { continueAsEditorOnly() },
@@ -446,7 +444,6 @@ class MainMenu : AppCompatActivity() {
                 title = getString(R.string.dialog_nfc_not_enabled_title),
                 message = getText(R.string.dialog_nfc_not_enabled),
                 icon = infoIcon,
-                testTag = "dialog_nfc_not_enabled",
                 buttons = listOf(
                     MctDialogButton(R.string.action_nfc, MctDialogButtonStyle.Primary) {
                         // Goto NFC Settings.
@@ -463,7 +460,6 @@ class MainMenu : AppCompatActivity() {
                 title = getString(R.string.dialog_no_nfc_support_title),
                 message = getText(R.string.dialog_no_nfc_support),
                 icon = alertIcon,
-                testTag = "dialog_no_nfc",
                 buttons = listOf(
                     MctDialogButton(R.string.action_editor_only,
                         MctDialogButtonStyle.Primary) { continueAsEditorOnly() },
@@ -476,7 +472,6 @@ class MainMenu : AppCompatActivity() {
                 title = getString(R.string.dialog_start_external_nfc_title),
                 message = getText(R.string.dialog_start_external_nfc),
                 icon = alertIcon,
-                testTag = "dialog_start_external_nfc",
                 buttons = listOf(
                     MctDialogButton(R.string.action_start_external_nfc,
                         MctDialogButtonStyle.Primary) {
@@ -494,7 +489,6 @@ class MainMenu : AppCompatActivity() {
                 title = getString(R.string.dialog_info_external_nfc_title),
                 message = getText(R.string.dialog_info_external_nfc),
                 icon = alertIcon,
-                testTag = "dialog_info_external_nfc",
                 buttons = listOf(
                     MctDialogButton(R.string.action_external_nfc_is_running,
                         MctDialogButtonStyle.Primary) {
@@ -546,7 +540,6 @@ class MainMenu : AppCompatActivity() {
                 HtmlCompat.FROM_HTML_MODE_LEGACY),
             icon = appIcon,
             iconTint = Color.Unspecified,
-            testTag = "dialog_about",
             buttons = listOf(
                 MctDialogButton(R.string.action_ok, MctDialogButtonStyle.Primary, close)
             ),

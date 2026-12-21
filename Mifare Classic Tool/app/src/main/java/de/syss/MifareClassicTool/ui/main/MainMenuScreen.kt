@@ -65,7 +65,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -152,7 +151,6 @@ fun MainMenuScreen(
                 actions = {
                     IconButton(
                         onClick = onPreferencesClick,
-                        modifier = Modifier.testTag("btn_preferences")
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_settings),
@@ -162,7 +160,6 @@ fun MainMenuScreen(
                     }
                     IconButton(
                         onClick = onAboutClick,
-                        modifier = Modifier.testTag("btn_about")
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_info_outline),
@@ -196,7 +193,6 @@ fun MainMenuScreen(
                     null
                 },
                 onActionClick = onNfcSettingsClick,
-                modifier = Modifier.testTag("nfc_status_card")
             )
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -215,7 +211,6 @@ fun MainMenuScreen(
                     onClick = onReadTagClick,
                     modifier = Modifier
                         .weight(1f)
-                        .testTag("btn_read_tag")
                 )
                 PrimaryActionCard(
                     title = stringResource(R.string.action_write_tag),
@@ -226,7 +221,6 @@ fun MainMenuScreen(
                     onClick = onWriteTagClick,
                     modifier = Modifier
                         .weight(1f)
-                        .testTag("btn_write_tag")
                 )
             }
 
@@ -237,7 +231,6 @@ fun MainMenuScreen(
                     title = stringResource(R.string.action_edit_tag_dump),
                     icon = painterResource(R.drawable.ic_dump_edit),
                     onClick = onOpenDumpEditorClick,
-                    testTag = "btn_edit_dump"
                 )
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 14.dp),
@@ -247,7 +240,6 @@ fun MainMenuScreen(
                     title = stringResource(R.string.action_edit_key_dump),
                     icon = painterResource(R.drawable.ic_key_edit),
                     onClick = onOpenKeyEditorClick,
-                    testTag = "btn_edit_keys"
                 )
             }
 
@@ -264,7 +256,6 @@ fun MainMenuScreen(
                     onClick = { showToolsDialog = true },
                     modifier = Modifier
                         .weight(1f)
-                        .testTag("btn_tools")
                 )
                 SecondaryActionCard(
                     title = stringResource(R.string.action_help),
@@ -272,7 +263,6 @@ fun MainMenuScreen(
                     onClick = onHelpClick,
                     modifier = Modifier
                         .weight(1f)
-                        .testTag("btn_help")
                 )
             }
 
@@ -285,7 +275,6 @@ fun MainMenuScreen(
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .testTag("app_version_footer")
             )
             Spacer(modifier = Modifier.height(8.dp))
         }
@@ -317,7 +306,6 @@ private fun ToolsDialog(
         onDismissRequest = onDismissRequest,
         shape = RoundedCornerShape(24.dp),
         containerColor = MaterialTheme.colorScheme.surface,
-        modifier = Modifier.testTag("dialog_tools"),
         title = {
             Text(
                 text = stringResource(R.string.dialog_tools_menu_title),
@@ -341,8 +329,7 @@ private fun ToolsDialog(
                             .clip(RoundedCornerShape(12.dp))
                             .clickable(enabled = enabled, role = Role.Button) {
                                 onToolClick(tool)
-                            }
-                            .testTag("tool_${tool.name}"),
+                            },
                         shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant
                             .copy(alpha = if (enabled) 0.5f else 0.2f),
@@ -381,7 +368,6 @@ private fun ToolsDialog(
         dismissButton = {
             TextButton(
                 onClick = onDismissRequest,
-                modifier = Modifier.testTag("btn_close_tools")
             ) {
                 Text(
                     text = stringResource(R.string.action_cancel),

@@ -19,7 +19,6 @@ package de.syss.MifareClassicTool.Activities
 
 import android.os.Bundle
 import androidx.activity.compose.setContent
-import de.syss.MifareClassicTool.R
 import de.syss.MifareClassicTool.ui.bcc.BccScreen
 import de.syss.MifareClassicTool.ui.theme.MctTheme
 

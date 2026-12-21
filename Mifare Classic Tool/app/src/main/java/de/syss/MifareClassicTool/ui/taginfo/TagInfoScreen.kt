@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -18,17 +17,12 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -81,8 +75,7 @@ fun TagInfoScreen(
             if (mfcSupport != 0 && tagInfo != null) {
                 Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("mfc_warning_banner"),
+                        .fillMaxWidth(),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.errorContainer,
                         contentColor = MaterialTheme.colorScheme.onErrorContainer
@@ -108,7 +101,6 @@ fun TagInfoScreen(
                         Spacer(modifier = Modifier.width(8.dp))
                         FilledTonalButton(
                             onClick = onReadMoreClick,
-                            modifier = Modifier.testTag("btn_read_more")
                         ) {
                             Text(text = stringResource(R.string.action_more))
                         }
@@ -121,8 +113,7 @@ fun TagInfoScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 24.dp)
-                        .testTag("no_tag_card"),
+                        .padding(top = 24.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant
                     )
@@ -146,7 +137,6 @@ fun TagInfoScreen(
                 // 1. Generic Tag Parameters
                 MctSectionCard(
                     title = stringResource(R.string.text_generic_info),
-                    modifier = Modifier.testTag("card_generic_info")
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -165,12 +155,10 @@ fun TagInfoScreen(
                                 style = MaterialTheme.typography.bodyLarge,
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.testTag("text_uid_val")
                             )
                         }
                         FilledTonalButton(
                             onClick = { onCopyUid(tagInfo.uidRaw) },
-                            modifier = Modifier.testTag("btn_copy_uid")
                         ) {
                             Text(text = stringResource(R.string.text_copy))
                         }
@@ -195,7 +183,6 @@ fun TagInfoScreen(
                         text = tagInfo.tagType,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
-                        modifier = Modifier.testTag("text_tag_type")
                     )
                     if (tagInfo.isTagTypeGuessed) {
                         Spacer(modifier = Modifier.height(4.dp))
@@ -211,7 +198,6 @@ fun TagInfoScreen(
                 if (mfcSupport == 0 && tagInfo.memSize != null) {
                     MctSectionCard(
                         title = stringResource(R.string.text_mf_info),
-                        modifier = Modifier.testTag("card_mfc_info")
                     ) {
                         TagInfoRow(
                             label = stringResource(R.string.text_mem_size),
