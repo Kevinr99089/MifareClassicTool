@@ -17,6 +17,7 @@
 
 package de.syss.MifareClassicTool.Activities
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.nfc.NfcAdapter
 import android.nfc.Tag
@@ -195,6 +196,12 @@ class TagInfoTool : BasicActivity() {
         }
     }
 
+    /**
+     * Look up the tag type string by its name ("tag_" + ATQA + SAK + ATS)
+     * from tag_type_list.xml. A lookup by name is needed here, so that new
+     * tag types can be added to the list without changing any code.
+     */
+    @SuppressLint("DiscouragedApi")
     private fun getTagIdentifier(atqa: String, sak: String, ats: String): Int {
         val prefix = "tag_"
         val cleanAts = ats.replace("-", "")

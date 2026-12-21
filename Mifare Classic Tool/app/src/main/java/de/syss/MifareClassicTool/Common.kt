@@ -432,11 +432,12 @@ class Common : Application() {
          */
         fun getFileName(uri: Uri, context: Context): String? {
             if (uri.scheme == "content") {
-                context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-                    if (cursor.moveToFirst()) {
-                        val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                val cursor = context.contentResolver.query(uri, null, null, null, null)
+                cursor?.use {
+                    if (it.moveToFirst()) {
+                        val index = it.getColumnIndex(OpenableColumns.DISPLAY_NAME)
                         if (index >= 0) {
-                            cursor.getString(index)?.let { return it }
+                            it.getString(index)?.let { name -> return name }
                         }
                     }
                 }
@@ -520,9 +521,12 @@ class Common : Application() {
                 return false
             }
             return try {
-                context.contentResolver.openOutputStream(contentUri, "rw")?.use {
-                    it.write(bytes)
-                    it.flush()
+                val stream = context.contentResolver.openOutputStream(contentUri, "rw")
+                try {
+                    stream?.write(bytes)
+                    stream?.flush()
+                } finally {
+                    stream?.close()
                 }
                 true
             } catch (ex: IOException) {

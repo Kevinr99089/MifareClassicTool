@@ -76,17 +76,13 @@ fun AccessConditionScreen(
         )
     }
 
-    val getResourceForAccessCondition = { prefix: String, rowNr: Int ->
-        resources.getIdentifier(prefix + rowNr, "string", context.packageName)
-    }
-
     val getResourceForSectorTrailer = { rowNr: Int ->
-        getResourceForAccessCondition("ac_sector_trailer_", rowNr)
+        SECTOR_TRAILER_ACS.getOrElse(rowNr) { 0 }
     }
 
     val getResourceForDataBlock = { rowNr: Int, keyBReadable: Boolean ->
-        val prefix = if (keyBReadable) "ac_data_block_no_keyb_" else "ac_data_block_"
-        getResourceForAccessCondition(prefix, rowNr)
+        val acs = if (keyBReadable) DATA_BLOCK_NO_KEY_B_ACS else DATA_BLOCK_ACS
+        acs.getOrElse(rowNr) { 0 }
     }
 
     val acRowNrToACBits = { rowNr: Int, isSectorTrailer: Boolean, keyBReadable: Boolean ->
@@ -493,3 +489,22 @@ fun AccessConditionScreen(
         )
     }
 }
+
+private val SECTOR_TRAILER_ACS = intArrayOf(
+    R.string.ac_sector_trailer_0, R.string.ac_sector_trailer_1,
+    R.string.ac_sector_trailer_2, R.string.ac_sector_trailer_3,
+    R.string.ac_sector_trailer_4, R.string.ac_sector_trailer_5,
+    R.string.ac_sector_trailer_6, R.string.ac_sector_trailer_7
+)
+
+private val DATA_BLOCK_ACS = intArrayOf(
+    R.string.ac_data_block_0, R.string.ac_data_block_1,
+    R.string.ac_data_block_2, R.string.ac_data_block_3,
+    R.string.ac_data_block_4, R.string.ac_data_block_5,
+    R.string.ac_data_block_6, R.string.ac_data_block_7
+)
+
+private val DATA_BLOCK_NO_KEY_B_ACS = intArrayOf(
+    R.string.ac_data_block_no_keyb_0, R.string.ac_data_block_no_keyb_1,
+    R.string.ac_data_block_no_keyb_2, R.string.ac_data_block_no_keyb_3
+)
