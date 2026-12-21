@@ -18,7 +18,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -79,8 +78,7 @@ fun HexToAsciiScreen(
         ) {
             Card(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("ascii_card"),
+                    .fillMaxWidth(),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant
                 )
@@ -90,8 +88,7 @@ fun HexToAsciiScreen(
                         text = annotatedAscii,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(16.dp)
-                            .testTag("ascii_content"),
+                            .padding(16.dp),
                         style = MaterialTheme.typography.bodyLarge.copy(
                             fontFamily = FontFamily.Monospace
                         ),

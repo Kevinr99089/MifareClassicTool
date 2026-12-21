@@ -10,7 +10,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -27,7 +26,6 @@ fun WriteTagShell(onBackClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .testTag("write_tag_shell")
     ) {
         MctTopAppBar(
             title = stringResource(R.string.title_activity_write_tag),
@@ -48,7 +46,6 @@ fun WriteTagShell(onBackClick: () -> Unit) {
                 color = MaterialTheme.colorScheme.onErrorContainer,
                 modifier = Modifier
                     .padding(horizontal = 14.dp, vertical = 10.dp)
-                    .testTag("write_tag_safety_notice")
             )
         }
     }

@@ -75,7 +75,6 @@ class TagInfoTool : BasicActivity() {
                             }
                         ),
                         onDismissRequest = { mReadMoreDialog.value = null },
-                        testTag = "dialog_tag_info_readmore",
                         iconRes = R.drawable.ic_status_alert
                     )
                 }

@@ -280,7 +280,6 @@ class CloneUidTool : BasicActivity() {
                 }
             ),
             onDismissRequest = { cancelBlock0() },
-            testTag = "dialog_block0_warning",
             iconRes = R.drawable.ic_status_alert
         )
     }

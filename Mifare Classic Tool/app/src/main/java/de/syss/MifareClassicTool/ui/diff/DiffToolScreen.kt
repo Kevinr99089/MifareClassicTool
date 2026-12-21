@@ -38,7 +38,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -108,7 +107,6 @@ fun DiffToolScreen(
             // 1. Dumps Selection and Options Panel
             MctSectionCard(
                 title = stringResource(R.string.text_open_dump_title),
-                modifier = Modifier.testTag("card_dump_selection")
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -120,7 +118,6 @@ fun DiffToolScreen(
                         modifier = Modifier
                             .weight(1f)
                             .height(52.dp)
-                            .testTag("btn_choose_dump1")
                     ) {
                         Text(
                             text = if (state.isDump1FromEditor) {
@@ -138,7 +135,6 @@ fun DiffToolScreen(
                         modifier = Modifier
                             .weight(1f)
                             .height(52.dp)
-                            .testTag("btn_choose_dump2")
                     ) {
                         Text(
                             text = state.dump2Name ?: stringResource(R.string.text_dump_2),
@@ -154,7 +150,6 @@ fun DiffToolScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("row_hide_identical")
                         .clickable { onHideIdenticalChanged(!state.hideIdenticalSectors) }
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -162,7 +157,6 @@ fun DiffToolScreen(
                     Checkbox(
                         checked = state.hideIdenticalSectors,
                         onCheckedChange = null,
-                        modifier = Modifier.testTag("cb_hide_identical")
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
@@ -184,14 +178,12 @@ fun DiffToolScreen(
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.testTag("text_diff_percentage")
                         )
                         Row {
                             TextButton(
                                 onClick = {
                                     expandedSectors = state.sectors.map { it.sectorNumber }.toSet()
                                 },
-                                modifier = Modifier.testTag("btn_expand_all")
                             ) {
                                 Text(
                                     stringResource(R.string.diff_expand_all),
@@ -200,7 +192,6 @@ fun DiffToolScreen(
                             }
                             TextButton(
                                 onClick = { expandedSectors = emptySet() },
-                                modifier = Modifier.testTag("btn_collapse_all")
                             ) {
                                 Text(
                                     stringResource(R.string.diff_collapse_all),
@@ -219,8 +210,7 @@ fun DiffToolScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 16.dp)
-                        .testTag("card_empty_diff"),
+                        .padding(top = 16.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant
                     )
@@ -251,8 +241,7 @@ fun DiffToolScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .testTag("list_diff_sectors"),
+                        .fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(state.sectors, key = { it.sectorNumber }) { sector ->
@@ -261,8 +250,7 @@ fun DiffToolScreen(
 
                         Card(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("sector_card_${sector.sectorNumber}"),
+                                .fillMaxWidth(),
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant
                             )
@@ -380,7 +368,6 @@ private fun BlockDiffView(block: DiffBlockItem) {
         color = MaterialTheme.colorScheme.surface,
         modifier = Modifier
             .fillMaxWidth()
-            .testTag("block_diff_${block.blockIndex}")
     ) {
         Column(modifier = Modifier.padding(8.dp)) {
             Text(

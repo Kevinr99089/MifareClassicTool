@@ -35,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -114,7 +113,6 @@ fun DataConversionScreen(
             // Conversions Card
             MctSectionCard(
                 title = stringResource(R.string.title_activity_data_conversion_tool),
-                modifier = Modifier.testTag("conversion_card")
             ) {
                 // ASCII
                 ConversionFieldRow(
@@ -122,7 +120,6 @@ fun DataConversionScreen(
                     value = asciiText,
                     onValueChange = { asciiText = it },
                     onConvert = { convertData(Common.ascii2Hex(asciiText)) },
-                    testTag = "ascii",
                     keyboardType = KeyboardType.Text
                 )
 
@@ -138,7 +135,6 @@ fun DataConversionScreen(
                             convertData(hexText)
                         }
                     },
-                    testTag = "hex",
                     isHex = true
                 )
 
@@ -154,7 +150,6 @@ fun DataConversionScreen(
                             convertData(Common.bin2Hex(binText))
                         }
                     },
-                    testTag = "bin",
                     keyboardType = KeyboardType.Number
                 )
 
@@ -170,7 +165,6 @@ fun DataConversionScreen(
                             convertData(Common.decBE2Hex(decBEText))
                         }
                     },
-                    testTag = "dec_be",
                     keyboardType = KeyboardType.Number
                 )
 
@@ -186,7 +180,6 @@ fun DataConversionScreen(
                             convertData(Common.decLE2Hex(decLEText))
                         }
                     },
-                    testTag = "dec_le",
                     keyboardType = KeyboardType.Number
                 )
             }
@@ -196,7 +189,6 @@ fun DataConversionScreen(
             // External Online Tools Card
             MctSectionCard(
                 title = stringResource(R.string.text_more_converter),
-                modifier = Modifier.testTag("online_tools_card")
             ) {
                 OutlinedButton(
                     onClick = {
@@ -208,7 +200,6 @@ fun DataConversionScreen(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("btn_generic_converter")
                 ) {
                     Text(text = stringResource(R.string.action_generic_converter))
                 }
@@ -222,7 +213,6 @@ fun DataConversionScreen(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("btn_multipurpose_converter")
                 ) {
                     Text(text = stringResource(R.string.action_multi_purpose_converter))
                 }
@@ -241,7 +231,6 @@ fun DataConversionScreen(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("btn_cyberchef")
                 ) {
                     Text(text = stringResource(R.string.action_cyber_chef))
                 }
@@ -256,7 +245,6 @@ private fun ConversionFieldRow(
     value: String,
     onValueChange: (String) -> Unit,
     onConvert: () -> Unit,
-    testTag: String,
     keyboardType: KeyboardType = KeyboardType.Ascii,
     isHex: Boolean = false
 ) {
@@ -275,8 +263,7 @@ private fun ConversionFieldRow(
                 value = value,
                 onValueChange = onValueChange,
                 modifier = Modifier
-                    .weight(1f)
-                    .testTag("${testTag}_input"),
+                    .weight(1f),
                 singleLine = true,
                 textStyle = MaterialTheme.typography.bodyLarge.copy(
                     fontFamily = FontFamily.Monospace,
@@ -293,7 +280,6 @@ private fun ConversionFieldRow(
             Spacer(modifier = Modifier.width(8.dp))
             Button(
                 onClick = onConvert,
-                modifier = Modifier.testTag("${testTag}_convert_btn")
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_swap_vert),

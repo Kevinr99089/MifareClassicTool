@@ -39,7 +39,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -103,7 +102,6 @@ fun BccScreen(
                 navigationIcon = {
                     IconButton(
                         onClick = onBackClick,
-                        modifier = Modifier.testTag("back_button")
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_arrow_back),
@@ -158,8 +156,7 @@ fun BccScreen(
                                 }
                             },
                             modifier = Modifier
-                                .weight(1f)
-                                .testTag("uid_input"),
+                                .weight(1f),
                             placeholder = {
                                 Text(text = stringResource(R.string.hint_hex_4_byte))
                             },
@@ -182,8 +179,7 @@ fun BccScreen(
                         FilledIconButton(
                             onClick = onPasteClick,
                             modifier = Modifier
-                                .size(48.dp)
-                                .testTag("paste_button"),
+                                .size(48.dp),
                             colors = IconButtonDefaults.filledIconButtonColors(
                                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -207,7 +203,6 @@ fun BccScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp)
-                    .testTag("calc_button")
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_arrow_downward),
@@ -251,8 +246,7 @@ fun BccScreen(
                             value = bccText,
                             onValueChange = {},
                             modifier = Modifier
-                                .weight(1f)
-                                .testTag("bcc_result"),
+                                .weight(1f),
                             readOnly = true,
                             placeholder = {
                                 Text(text = "--")
@@ -269,8 +263,7 @@ fun BccScreen(
                             onClick = onCopyClick,
                             enabled = bccText.isNotEmpty(),
                             modifier = Modifier
-                                .size(48.dp)
-                                .testTag("copy_button"),
+                                .size(48.dp),
                             colors = IconButtonDefaults.filledIconButtonColors(
                                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer

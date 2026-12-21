@@ -34,7 +34,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -115,7 +114,6 @@ fun PreferencesScreen(
                         modifier = Modifier
                             .weight(1f)
                             .height(44.dp)
-                            .testTag("btn_cancel")
                     ) {
                         Text(
                             text = stringResource(R.string.action_cancel),
@@ -133,7 +131,6 @@ fun PreferencesScreen(
                         modifier = Modifier
                             .weight(1.2f)
                             .height(44.dp)
-                            .testTag("btn_save")
                     ) {
                         Text(
                             text = stringResource(R.string.action_save),
@@ -155,13 +152,11 @@ fun PreferencesScreen(
             // Group 1: General.
             MctSettingGroup(
                 title = stringResource(R.string.pref_group_daily_and_keys),
-                modifier = Modifier.testTag("card_convenience_settings")
             ) {
                 MctSwitchItem(
                     title = stringResource(R.string.action_autostart_if_tag_detected),
                     checked = state.autostartIfCardDetected,
                     onCheckedChange = { onStateChange(state.copy(autostartIfCardDetected = it)) },
-                    testTag = "cb_autostart"
                 )
 
                 HorizontalDivider(
@@ -173,7 +168,6 @@ fun PreferencesScreen(
                     title = stringResource(R.string.action_save_last_key_files),
                     checked = state.saveLastUsedKeyFiles,
                     onCheckedChange = { onStateChange(state.copy(saveLastUsedKeyFiles = it)) },
-                    testTag = "cb_save_last_keys"
                 )
 
                 HorizontalDivider(
@@ -185,14 +179,12 @@ fun PreferencesScreen(
                     title = stringResource(R.string.action_auto_copy_uid),
                     checked = state.autoCopyUid,
                     onCheckedChange = { onStateChange(state.copy(autoCopyUid = it)) },
-                    testTag = "cb_auto_copy_uid"
                 )
             }
 
             // Group 2: RF communication and authentication.
             MctSettingGroup(
                 title = stringResource(R.string.pref_group_rf_and_auth),
-                modifier = Modifier.testTag("card_rf_settings")
             ) {
                 // Auto Reconnect (Short bold title + explanation description + inline info badge)
                 MctSwitchItem(
@@ -201,7 +193,6 @@ fun PreferencesScreen(
                     checked = state.autoReconnect,
                     onCheckedChange = { onStateChange(state.copy(autoReconnect = it)) },
                     onInfoClick = onShowAutoReconnectInfo,
-                    testTag = "cb_auto_reconnect"
                 )
 
                 HorizontalDivider(
@@ -216,7 +207,6 @@ fun PreferencesScreen(
                     checked = state.useCustomSectorCount,
                     onCheckedChange = { onStateChange(state.copy(useCustomSectorCount = it)) },
                     onInfoClick = onShowCustomSectorCountInfo,
-                    testTag = "cb_use_custom_sector_count"
                 )
 
                 if (state.useCustomSectorCount) {
@@ -233,8 +223,7 @@ fun PreferencesScreen(
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 6.dp)
-                            .testTag("input_custom_sector_count"),
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
                         singleLine = true
                     )
                 }
@@ -251,7 +240,6 @@ fun PreferencesScreen(
                     checked = state.useRetryAuthentication,
                     onCheckedChange = { onStateChange(state.copy(useRetryAuthentication = it)) },
                     onInfoClick = onShowRetryAuthenticationInfo,
-                    testTag = "cb_use_retry_auth"
                 )
 
                 if (state.useRetryAuthentication) {
@@ -268,8 +256,7 @@ fun PreferencesScreen(
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 6.dp)
-                            .testTag("input_retry_auth_count"),
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
                         singleLine = true
                     )
                 }
@@ -278,7 +265,6 @@ fun PreferencesScreen(
             // Group 3: Display and language.
             MctSettingGroup(
                 title = stringResource(R.string.pref_group_display_and_ui),
-                modifier = Modifier.testTag("card_ui_settings")
             ) {
                 // Theme Selection Item
                 val currentThemeText = state.themeOptions.getOrElse(state.customAppTheme) { "" }
@@ -286,7 +272,6 @@ fun PreferencesScreen(
                     title = stringResource(R.string.text_choose_theme),
                     valueText = currentThemeText,
                     onClick = { themeDialogOpen = true },
-                    testTag = "dropdown_theme"
                 )
 
                 HorizontalDivider(
@@ -300,7 +285,6 @@ fun PreferencesScreen(
                     checked = state.useDynamicColors && isDynamicColorAvailable,
                     onCheckedChange = { onStateChange(state.copy(useDynamicColors = it)) },
                     enabled = isDynamicColorAvailable,
-                    testTag = "cb_dynamic_colors"
                 )
 
                 HorizontalDivider(
@@ -314,7 +298,6 @@ fun PreferencesScreen(
                     title = stringResource(R.string.text_choose_language),
                     valueText = currentLangText,
                     onClick = { languageDialogOpen = true },
-                    testTag = "dropdown_language"
                 )
 
                 HorizontalDivider(
@@ -328,7 +311,6 @@ fun PreferencesScreen(
                     title = stringResource(R.string.pref_uid_format_title),
                     valueText = currentUidFormatText,
                     onClick = { uidFormatDialogOpen = true },
-                    testTag = "setting_uid_format"
                 )
             }
 

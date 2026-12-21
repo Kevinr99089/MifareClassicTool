@@ -42,7 +42,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -227,7 +226,6 @@ fun AccessConditionScreen(
             // AC Hex Card
             MctSectionCard(
                 title = stringResource(R.string.text_ac),
-                modifier = Modifier.testTag("ac_hex_card")
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -237,8 +235,7 @@ fun AccessConditionScreen(
                         value = acText,
                         onValueChange = { if (it.length <= 6) acText = it.uppercase(Locale.ROOT) },
                         modifier = Modifier
-                            .weight(1f)
-                            .testTag("ac_input"),
+                            .weight(1f),
                         placeholder = { Text(text = stringResource(R.string.hint_hex_3_byte)) },
                         singleLine = true,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(
@@ -262,8 +259,7 @@ fun AccessConditionScreen(
                             }
                         },
                         modifier = Modifier
-                            .size(48.dp)
-                            .testTag("ac_paste_button"),
+                            .size(48.dp),
                         colors = IconButtonDefaults.filledIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -284,8 +280,7 @@ fun AccessConditionScreen(
                         },
                         enabled = acText.isNotEmpty(),
                         modifier = Modifier
-                            .size(48.dp)
-                            .testTag("ac_copy_button"),
+                            .size(48.dp),
                         colors = IconButtonDefaults.filledIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -312,7 +307,6 @@ fun AccessConditionScreen(
                     modifier = Modifier
                         .weight(1f)
                         .height(52.dp)
-                        .testTag("decode_button")
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_downward),
@@ -332,7 +326,6 @@ fun AccessConditionScreen(
                     modifier = Modifier
                         .weight(1f)
                         .height(52.dp)
-                        .testTag("encode_button")
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_upward),
@@ -353,13 +346,11 @@ fun AccessConditionScreen(
             // Sector Trailer (Block 3) Card
             MctSectionCard(
                 title = stringResource(R.string.text_step_1_sector_trailer),
-                modifier = Modifier.testTag("sector_trailer_card")
             ) {
                 OutlinedButton(
                     onClick = { activeBlockDialogIndex = 3 },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("block_3_button")
                 ) {
                     Text(
                         text = blockTexts.getOrElse(3) { "--" },
@@ -373,7 +364,6 @@ fun AccessConditionScreen(
             // Data Blocks (0, 1, 2) Card
             MctSectionCard(
                 title = stringResource(R.string.text_step_2_data_blocks),
-                modifier = Modifier.testTag("data_blocks_card")
             ) {
                 for (bIndex in 0..2) {
                     Text(
@@ -386,7 +376,6 @@ fun AccessConditionScreen(
                         onClick = { activeBlockDialogIndex = bIndex },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .testTag("block_${bIndex}_button")
                     ) {
                         Text(
                             text = blockTexts.getOrElse(bIndex) { "--" },

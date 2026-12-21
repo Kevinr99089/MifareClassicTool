@@ -39,7 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -162,7 +161,6 @@ fun DumpEditorScreen(
                     Box {
                         IconButton(
                             onClick = { expanded = true },
-                            modifier = Modifier.testTag("btn_dump_more")
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_more_vert),
@@ -173,7 +171,6 @@ fun DumpEditorScreen(
                         DropdownMenu(
                             expanded = expanded,
                             onDismissRequest = { expanded = false },
-                            modifier = Modifier.testTag("menu_dump_editor")
                         ) {
                             DumpMenuItems(
                                 writeDumpEnabled = state.writeDumpEnabled,
@@ -197,7 +194,6 @@ fun DumpEditorScreen(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 5.dp)
-                    .testTag("dump_editor_grid")
             ) {
                 if (state.sectors.isEmpty()) {
                     Text(
@@ -254,7 +250,6 @@ fun DumpEditorScreen(
     if (state.showQuitDialog) {
         AlertDialog(
             onDismissRequest = { onQuitAction(DumpEditorQuitAction.CANCEL) },
-            modifier = Modifier.testTag("dialog_quit_confirm"),
             containerColor = MaterialTheme.colorScheme.surface,
             title = { Text(stringResource(R.string.dialog_save_before_quitting_title)) },
             text = { Text(stringResource(R.string.dialog_save_before_quitting)) },
@@ -262,19 +257,16 @@ fun DumpEditorScreen(
                 Row {
                     TextButton(
                         onClick = { onQuitAction(DumpEditorQuitAction.DONT_SAVE) },
-                        modifier = Modifier.testTag("btn_quit_dont_save")
                     ) {
                         Text(stringResource(R.string.action_dont_save))
                     }
                     TextButton(
                         onClick = { onQuitAction(DumpEditorQuitAction.CANCEL) },
-                        modifier = Modifier.testTag("btn_quit_cancel")
                     ) {
                         Text(stringResource(R.string.action_cancel))
                     }
                     TextButton(
                         onClick = { onQuitAction(DumpEditorQuitAction.SAVE) },
-                        modifier = Modifier.testTag("btn_quit_save")
                     ) {
                         Text(stringResource(R.string.action_save))
                     }
@@ -287,14 +279,12 @@ fun DumpEditorScreen(
     state.infoMessage?.let { message ->
         AlertDialog(
             onDismissRequest = onInfoDismiss,
-            modifier = Modifier.testTag("dialog_dump_info"),
             containerColor = MaterialTheme.colorScheme.surface,
             title = { Text(stringResource(R.string.dialog_date_of_manuf_title)) },
             text = { MctDialogText(message) },
             confirmButton = {
                 TextButton(
                     onClick = onInfoDismiss,
-                    modifier = Modifier.testTag("btn_info_ok")
                 ) {
                     Text(stringResource(R.string.action_ok))
                 }
@@ -344,7 +334,6 @@ private fun DumpMenuItem(
             onDismiss()
             onAction(action)
         },
-        modifier = Modifier.testTag("menu_dump_$tag")
     )
 }
 
@@ -393,7 +382,6 @@ private fun SectorTextField(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
-            .testTag("dump_sector_field_$sectorIndex")
     )
 }
 
@@ -495,7 +483,6 @@ private fun SaveFileDialog(
     var fileName by remember(dialog.fileName) { mutableStateOf(dialog.fileName) }
     AlertDialog(
         onDismissRequest = onCancel,
-        modifier = Modifier.testTag("dialog_save_dump"),
         containerColor = MaterialTheme.colorScheme.surface,
         shape = RoundedCornerShape(24.dp),
         title = { Text(stringResource(dialog.titleRes)) },
@@ -510,14 +497,12 @@ private fun SaveFileDialog(
                     label = { Text(stringResource(R.string.text_enter_file_name)) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("input_dump_file_name")
                 )
             }
         },
         confirmButton = {
             TextButton(
                 onClick = { onConfirm(fileName) },
-                modifier = Modifier.testTag("btn_dump_save_confirm")
             ) {
                 Text(stringResource(R.string.action_save))
             }
@@ -525,7 +510,6 @@ private fun SaveFileDialog(
         dismissButton = {
             TextButton(
                 onClick = onCancel,
-                modifier = Modifier.testTag("btn_dump_save_cancel")
             ) {
                 Text(stringResource(R.string.action_cancel))
             }

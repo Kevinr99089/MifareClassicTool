@@ -41,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -97,7 +96,6 @@ fun KeyEditorScreen(
                     // Save Button
                     IconButton(
                         onClick = onSaveClick,
-                        modifier = Modifier.testTag("btn_key_save")
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_save),
@@ -109,7 +107,6 @@ fun KeyEditorScreen(
                     // Share Button
                     IconButton(
                         onClick = onShareClick,
-                        modifier = Modifier.testTag("btn_key_share")
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_share),
@@ -123,7 +120,6 @@ fun KeyEditorScreen(
                     Box {
                         IconButton(
                             onClick = { menuExpanded = true },
-                            modifier = Modifier.testTag("btn_key_more")
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_more_vert),
@@ -135,7 +131,6 @@ fun KeyEditorScreen(
                         DropdownMenu(
                             expanded = menuExpanded,
                             onDismissRequest = { menuExpanded = false },
-                            modifier = Modifier.testTag("menu_key_dropdown")
                         ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.action_remove_duplicates)) },
@@ -143,7 +138,6 @@ fun KeyEditorScreen(
                                     menuExpanded = false
                                     onRemoveDuplicatesClick()
                                 },
-                                modifier = Modifier.testTag("menu_remove_duplicates")
                             )
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.action_export_keys)) },
@@ -151,7 +145,6 @@ fun KeyEditorScreen(
                                     menuExpanded = false
                                     onExportKeysClick()
                                 },
-                                modifier = Modifier.testTag("menu_export_keys")
                             )
                         }
                     }
@@ -168,8 +161,7 @@ fun KeyEditorScreen(
             // Stats / File Banner
             Card(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("card_key_editor_stats"),
+                    .fillMaxWidth(),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant
                 ),
@@ -220,8 +212,7 @@ fun KeyEditorScreen(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f)
-                    .testTag("card_key_editor_content"),
+                    .weight(1f),
                 shape = RoundedCornerShape(12.dp),
                 color = MaterialTheme.colorScheme.surface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
@@ -252,7 +243,6 @@ fun KeyEditorScreen(
                     },
                     modifier = Modifier
                         .fillMaxSize()
-                        .testTag("edit_text_keys")
                 )
             }
         }
@@ -284,7 +274,6 @@ fun KeyEditorScreen(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .testTag("input_save_file_name")
                     )
                 }
             },
@@ -293,7 +282,6 @@ fun KeyEditorScreen(
                     onClick = {
                         onConfirmSave(state.saveFileNameInput.trim())
                     },
-                    modifier = Modifier.testTag("btn_confirm_save")
                 ) {
                     Text(stringResource(R.string.action_ok))
                 }
@@ -303,7 +291,6 @@ fun KeyEditorScreen(
                     onClick = {
                         onStateChange(state.copy(showSaveDialog = false))
                     },
-                    modifier = Modifier.testTag("btn_cancel_save")
                 ) {
                     Text(stringResource(R.string.action_cancel))
                 }
@@ -327,7 +314,6 @@ fun KeyEditorScreen(
                         onStateChange(state.copy(showExitConfirmDialog = false))
                         onSaveClick()
                     },
-                    modifier = Modifier.testTag("btn_exit_save")
                 ) {
                     Text(stringResource(R.string.action_save))
                 }
@@ -338,7 +324,6 @@ fun KeyEditorScreen(
                         onClick = {
                             onStateChange(state.copy(showExitConfirmDialog = false))
                         },
-                        modifier = Modifier.testTag("btn_exit_cancel")
                     ) {
                         Text(stringResource(R.string.action_cancel))
                     }
@@ -347,7 +332,6 @@ fun KeyEditorScreen(
                             onStateChange(state.copy(showExitConfirmDialog = false))
                             onDiscardAndExit()
                         },
-                        modifier = Modifier.testTag("btn_exit_dont_save")
                     ) {
                         Text(stringResource(R.string.action_dont_save))
                     }

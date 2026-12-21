@@ -34,7 +34,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -124,7 +123,6 @@ fun ValueBlockScreen(
             // Value Block (Hex) Card
             MctSectionCard(
                 title = stringResource(R.string.text_vb),
-                modifier = Modifier.testTag("vb_hex_card")
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -134,8 +132,7 @@ fun ValueBlockScreen(
                         value = vbText,
                         onValueChange = { if (it.length <= 32) vbText = it.uppercase(Locale.ROOT) },
                         modifier = Modifier
-                            .weight(1f)
-                            .testTag("vb_input"),
+                            .weight(1f),
                         placeholder = { Text(text = stringResource(R.string.hint_hex_16_byte)) },
                         singleLine = true,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(
@@ -159,8 +156,7 @@ fun ValueBlockScreen(
                             }
                         },
                         modifier = Modifier
-                            .size(48.dp)
-                            .testTag("vb_paste_button"),
+                            .size(48.dp),
                         colors = IconButtonDefaults.filledIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -181,8 +177,7 @@ fun ValueBlockScreen(
                         },
                         enabled = vbText.isNotEmpty(),
                         modifier = Modifier
-                            .size(48.dp)
-                            .testTag("vb_copy_button"),
+                            .size(48.dp),
                         colors = IconButtonDefaults.filledIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -209,7 +204,6 @@ fun ValueBlockScreen(
                     modifier = Modifier
                         .weight(1f)
                         .height(52.dp)
-                        .testTag("decode_button")
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_downward),
@@ -229,7 +223,6 @@ fun ValueBlockScreen(
                     modifier = Modifier
                         .weight(1f)
                         .height(52.dp)
-                        .testTag("encode_button")
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_arrow_upward),
@@ -250,7 +243,6 @@ fun ValueBlockScreen(
             // Decoded Values Card: Int + Addr
             MctSectionCard(
                 title = stringResource(R.string.text_vb_as_int),
-                modifier = Modifier.testTag("vb_int_card")
             ) {
                 // Value as Int
                 Text(
@@ -263,8 +255,7 @@ fun ValueBlockScreen(
                     value = vBasIntText,
                     onValueChange = { vBasIntText = it },
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("int_input"),
+                        .fillMaxWidth(),
                     placeholder = { Text(text = stringResource(R.string.hint_int_423)) },
                     singleLine = true,
                     textStyle = MaterialTheme.typography.bodyLarge.copy(
@@ -290,8 +281,7 @@ fun ValueBlockScreen(
                     value = addrText,
                     onValueChange = { if (it.length <= 2) addrText = it.uppercase(Locale.ROOT) },
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("addr_input"),
+                        .fillMaxWidth(),
                     placeholder = { Text(text = stringResource(R.string.hint_hex_00)) },
                     singleLine = true,
                     textStyle = MaterialTheme.typography.bodyLarge.copy(

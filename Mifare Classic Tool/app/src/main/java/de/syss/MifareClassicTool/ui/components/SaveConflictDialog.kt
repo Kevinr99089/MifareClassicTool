@@ -8,7 +8,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -67,7 +66,6 @@ fun MctSaveConflictDialog(
 ) {
     AlertDialog(
         onDismissRequest = { onAction(SaveConflictAction.CANCEL) },
-        modifier = Modifier.testTag("dialog_save_conflict"),
         shape = RoundedCornerShape(24.dp),
         containerColor = MaterialTheme.colorScheme.surface,
         title = {
@@ -81,19 +79,16 @@ fun MctSaveConflictDialog(
             Row {
                 TextButton(
                     onClick = { onAction(SaveConflictAction.CANCEL) },
-                    modifier = Modifier.testTag("btn_save_conflict_cancel")
                 ) {
                     Text(stringResource(R.string.action_cancel))
                 }
                 TextButton(
                     onClick = { onAction(SaveConflictAction.APPEND) },
-                    modifier = Modifier.testTag("btn_save_conflict_append")
                 ) {
                     Text(stringResource(R.string.action_append))
                 }
                 TextButton(
                     onClick = { onAction(SaveConflictAction.REPLACE) },
-                    modifier = Modifier.testTag("btn_save_conflict_replace")
                 ) {
                     Text(stringResource(R.string.action_replace))
                 }

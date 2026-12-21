@@ -34,7 +34,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -89,7 +88,6 @@ fun FileChooserScreen(
                                 newFileNameInput = prefillExtension
                                 showNewFileDialog = true
                             },
-                            modifier = Modifier.testTag("btn_new_file")
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_add),
@@ -101,7 +99,6 @@ fun FileChooserScreen(
                     if (state.files.isNotEmpty()) {
                         IconButton(
                             onClick = { showDeleteConfirmDialog = true },
-                            modifier = Modifier.testTag("btn_delete_file")
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_delete),
@@ -112,7 +109,6 @@ fun FileChooserScreen(
                     }
                     IconButton(
                         onClick = onImportExportClick,
-                        modifier = Modifier.testTag("btn_import_export")
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_import_export),
@@ -134,8 +130,7 @@ fun FileChooserScreen(
             if (state.chooserText.isNotBlank()) {
                 Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("card_chooser_info"),
+                        .fillMaxWidth(),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant
                     )
@@ -155,8 +150,7 @@ fun FileChooserScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 16.dp)
-                        .testTag("empty_files_card"),
+                        .padding(top = 16.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant
                     )
@@ -188,8 +182,7 @@ fun FileChooserScreen(
                 // List of files
                 LazyColumn(
                     modifier = Modifier
-                        .weight(1f)
-                        .testTag("list_files"),
+                        .weight(1f),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(state.files, key = { it.name }) { item ->
@@ -203,8 +196,7 @@ fun FileChooserScreen(
                                         currentSelectedName = item.name
                                         onSelectFile(item.name)
                                     }
-                                )
-                                .testTag("file_item_${item.name}"),
+                                ),
                             colors = CardDefaults.cardColors(
                                 containerColor = if (isSelected) {
                                     MaterialTheme.colorScheme.primaryContainer
@@ -261,7 +253,6 @@ fun FileChooserScreen(
                 text = state.buttonText,
                 onClick = onChooseClick,
                 enabled = (currentSelectedName != null),
-                modifier = Modifier.testTag("btn_choose")
             )
             Spacer(modifier = Modifier.height(12.dp))
         }
@@ -287,7 +278,6 @@ fun FileChooserScreen(
                         shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .testTag("input_new_filename")
                     )
                 }
             },
@@ -302,7 +292,6 @@ fun FileChooserScreen(
                             onCreateNewFile(input)
                         }
                     },
-                    modifier = Modifier.testTag("btn_confirm_new_file")
                 ) {
                     Text(stringResource(R.string.action_ok))
                 }
@@ -310,7 +299,6 @@ fun FileChooserScreen(
             dismissButton = {
                 TextButton(
                     onClick = { showNewFileDialog = false },
-                    modifier = Modifier.testTag("btn_cancel_new_file")
                 ) {
                     Text(stringResource(R.string.action_cancel))
                 }
@@ -338,7 +326,6 @@ fun FileChooserScreen(
                         showDeleteConfirmDialog = false
                         onDeleteSelectedFile()
                     },
-                    modifier = Modifier.testTag("btn_confirm_delete")
                 ) {
                     Text(stringResource(R.string.action_ok))
                 }
@@ -346,7 +333,6 @@ fun FileChooserScreen(
             dismissButton = {
                 TextButton(
                     onClick = { showDeleteConfirmDialog = false },
-                    modifier = Modifier.testTag("btn_cancel_delete")
                 ) {
                     Text(stringResource(R.string.action_cancel))
                 }

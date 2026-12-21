@@ -31,7 +31,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
@@ -67,7 +66,6 @@ fun UidLogScreen(
                     if (logEntries.isNotEmpty()) {
                         IconButton(
                             onClick = onShareClick,
-                            modifier = Modifier.testTag("btn_share_logs")
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_share),
@@ -77,7 +75,6 @@ fun UidLogScreen(
                         }
                         IconButton(
                             onClick = { showClearConfirmDialog = true },
-                            modifier = Modifier.testTag("btn_clear_logs")
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_delete),
@@ -101,8 +98,7 @@ fun UidLogScreen(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 24.dp)
-                        .testTag("empty_logs_card"),
+                        .padding(top = 24.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant
                     )
@@ -141,11 +137,9 @@ fun UidLogScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontWeight = FontWeight.Medium,
-                        modifier = Modifier.testTag("text_log_count")
                     )
                     TextButton(
                         onClick = onCopyAll,
-                        modifier = Modifier.testTag("btn_copy_all")
                     ) {
                         Text(text = stringResource(R.string.action_copy_all))
                     }
@@ -155,16 +149,14 @@ fun UidLogScreen(
 
                 LazyColumn(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .testTag("list_uid_logs"),
+                        .fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(logEntries) { item ->
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable(role = Role.Button) { onCopyUid(item.uid) }
-                                .testTag("log_item_${item.uid}"),
+                                .clickable(role = Role.Button) { onCopyUid(item.uid) },
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant
                             )
@@ -223,7 +215,6 @@ fun UidLogScreen(
                         showClearConfirmDialog = false
                         onClearClick()
                     },
-                    modifier = Modifier.testTag("btn_confirm_clear")
                 ) {
                     Text(
                         text = stringResource(R.string.action_ok),
@@ -235,7 +226,6 @@ fun UidLogScreen(
             dismissButton = {
                 TextButton(
                     onClick = { showClearConfirmDialog = false },
-                    modifier = Modifier.testTag("btn_cancel_clear")
                 ) {
                     Text(
                         text = stringResource(R.string.action_cancel),

@@ -14,7 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -55,8 +54,7 @@ fun ReadTagScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(16.dp)
-                .testTag("read_tag_screen"),
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -66,7 +64,6 @@ fun ReadTagScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 12.dp)
-                            .testTag("read_tag_progress")
                     )
                 }
                 Text(
@@ -75,14 +72,12 @@ fun ReadTagScreen(
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("read_tag_message")
                 )
             }
             MctActionButton(
                 text = stringResource(R.string.action_cancel),
                 onClick = onCancelClick,
                 enabled = state.canCancel,
-                testTag = "btn_read_tag_cancel"
             )
         }
     }

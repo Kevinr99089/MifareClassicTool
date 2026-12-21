@@ -40,7 +40,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
@@ -91,7 +90,6 @@ fun CloneUidScreen(
                 actions = {
                     IconButton(
                         onClick = { showInfoDialog = true },
-                        modifier = Modifier.testTag("btn_clone_info")
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_info_outline),
@@ -116,13 +114,11 @@ fun CloneUidScreen(
             MctInfoCard(
                 text = stringResource(R.string.text_clone_uid_info),
                 isWarning = true,
-                modifier = Modifier.testTag("card_clone_notice")
             )
 
             // 1. Target UID Input
             MctSectionCard(
                 title = stringResource(R.string.text_uid_to_clone),
-                modifier = Modifier.testTag("card_target_uid")
             ) {
                 OutlinedTextField(
                     value = state.uidInput,
@@ -140,13 +136,11 @@ fun CloneUidScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             TextButton(
                                 onClick = onPasteUid,
-                                modifier = Modifier.testTag("btn_paste_uid")
                             ) {
                                 Text(stringResource(R.string.text_paste), style = MaterialTheme.typography.labelSmall)
                             }
                             TextButton(
                                 onClick = onRandomUid,
-                                modifier = Modifier.testTag("btn_random_uid")
                             ) {
                                 Text(stringResource(R.string.text_random_uid), style = MaterialTheme.typography.labelSmall)
                             }
@@ -154,7 +148,6 @@ fun CloneUidScreen(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("input_uid")
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -170,7 +163,6 @@ fun CloneUidScreen(
                     Checkbox(
                         checked = state.showOptions,
                         onCheckedChange = null,
-                        modifier = Modifier.testTag("cb_show_options")
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
@@ -200,7 +192,6 @@ fun CloneUidScreen(
                             trailingIcon = {
                                 IconButton(
                                     onClick = { showBlock0RestInfoDialog = true },
-                                    modifier = Modifier.testTag("btn_info_block0_rest")
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.ic_info_outline),
@@ -212,7 +203,6 @@ fun CloneUidScreen(
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("input_block0_rest")
                         )
 
                         OutlinedTextField(
@@ -229,7 +219,6 @@ fun CloneUidScreen(
                             trailingIcon = {
                                 IconButton(
                                     onClick = { showWriteKeyInfoDialog = true },
-                                    modifier = Modifier.testTag("btn_info_write_key")
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.ic_info_outline),
@@ -241,7 +230,6 @@ fun CloneUidScreen(
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("input_write_key")
                         )
 
                         // Key A / Key B selection
@@ -259,7 +247,6 @@ fun CloneUidScreen(
                                         role = Role.RadioButton,
                                         onClick = { onStateChange(state.copy(useKeyB = false)) }
                                     )
-                                    .testTag("rb_key_a")
                             ) {
                                 RadioButton(selected = !state.useKeyB, onClick = null)
                                 Spacer(modifier = Modifier.width(4.dp))
@@ -274,7 +261,6 @@ fun CloneUidScreen(
                                         role = Role.RadioButton,
                                         onClick = { onStateChange(state.copy(useKeyB = true)) }
                                     )
-                                    .testTag("rb_key_b")
                             ) {
                                 RadioButton(selected = state.useKeyB, onClick = null)
                                 Spacer(modifier = Modifier.width(4.dp))
@@ -286,7 +272,6 @@ fun CloneUidScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("row_sak_atqa")
                                 .clickable { onStateChange(state.copy(autoCalcSakAtqa = !state.autoCalcSakAtqa)) }
                                 .padding(vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -294,7 +279,6 @@ fun CloneUidScreen(
                             Checkbox(
                                 checked = state.autoCalcSakAtqa,
                                 onCheckedChange = null,
-                                modifier = Modifier.testTag("cb_sak_atqa")
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
@@ -304,7 +288,6 @@ fun CloneUidScreen(
                             )
                             IconButton(
                                 onClick = { showSakAtqaInfoDialog = true },
-                                modifier = Modifier.testTag("btn_info_sak_atqa")
                             ) {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_info_outline),
@@ -323,14 +306,12 @@ fun CloneUidScreen(
                 MctActionButton(
                     text = stringResource(R.string.action_clone_uid),
                     onClick = onCalculateBlock0,
-                    modifier = Modifier.testTag("btn_calc_block0")
                 )
             }
 
             // 2. Block 0 Result & Status Log
             MctSectionCard(
                 title = stringResource(R.string.text_status_log),
-                modifier = Modifier.testTag("card_block0_log")
             ) {
                 if (state.block0Complete != null) {
                     Text(
@@ -352,7 +333,6 @@ fun CloneUidScreen(
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier
                                 .padding(12.dp)
-                                .testTag("text_block0_complete")
                         )
                     }
                     HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp))
@@ -364,7 +344,6 @@ fun CloneUidScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(140.dp)
-                        .testTag("card_log_content")
                 ) {
                     Column(
                         modifier = Modifier
@@ -407,7 +386,6 @@ fun CloneUidScreen(
                 }
             ),
             onDismissRequest = { showInfoDialog = false },
-            testTag = "dialog_clone_gen2"
         )
     }
 
@@ -421,7 +399,6 @@ fun CloneUidScreen(
                 }
             ),
             onDismissRequest = { showBlock0RestInfoDialog = false },
-            testTag = "dialog_clone_block0_rest"
         )
     }
 
@@ -435,7 +412,6 @@ fun CloneUidScreen(
                 }
             ),
             onDismissRequest = { showWriteKeyInfoDialog = false },
-            testTag = "dialog_clone_write_key"
         )
     }
 
@@ -449,7 +425,6 @@ fun CloneUidScreen(
                 }
             ),
             onDismissRequest = { showSakAtqaInfoDialog = false },
-            testTag = "dialog_clone_sak_atqa"
         )
     }
 }

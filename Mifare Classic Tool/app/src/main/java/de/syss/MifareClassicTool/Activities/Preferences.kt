@@ -105,7 +105,6 @@ class Preferences : BasicActivity() {
                     MctMessageDialog(
                         titleRes = titleRes,
                         messageHtml = getText(messageRes),
-                        testTag = "dialog_pref_info",
                         buttons = listOf(
                             MctDialogButton(R.string.action_ok, MctDialogButtonStyle.Primary) {
                                 mInfoDialog.value = null
