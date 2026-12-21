@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -84,6 +85,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -207,6 +210,8 @@ fun MctSettingItem(
 ) {
     val clickableModifier = if (onClick != null && enabled) {
         Modifier.clickable(role = Role.Button, onClick = onClick)
+    } else if (!enabled) {
+        Modifier.semantics { disabled() }
     } else {
         Modifier
     }
@@ -329,7 +334,7 @@ fun MctSwitchItem(
                     modifier = Modifier
                         .size(20.dp)
                         .clip(CircleShape)
-                        .clickable(onClick = onInfoClick),
+                        .clickable(role = Role.Button, onClick = onInfoClick),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -369,7 +374,7 @@ fun MctSelectionItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(role = Role.RadioButton, onClick = onClick)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .testTag(testTag),
         verticalAlignment = Alignment.CenterVertically
