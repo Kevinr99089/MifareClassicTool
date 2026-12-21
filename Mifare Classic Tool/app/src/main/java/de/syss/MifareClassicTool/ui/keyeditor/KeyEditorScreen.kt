@@ -41,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -199,7 +200,9 @@ fun KeyEditorScreen(
                     }
 
                     Text(
-                        text = stringResource(R.string.text_key_file_stats, state.lineCount, state.validKeyCount),
+                        text = pluralStringResource(R.plurals.text_key_file_lines, state.lineCount, state.lineCount) +
+                            " · " +
+                            pluralStringResource(R.plurals.text_key_file_keys, state.validKeyCount, state.validKeyCount),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.outlineVariant
                     )

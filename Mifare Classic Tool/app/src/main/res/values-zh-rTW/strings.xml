@@ -684,7 +684,9 @@
     <string name="diff_only_in_dump1">僅在傾印檔 1 中</string>
     <string name="diff_only_in_dump2">僅在傾印檔 2 中</string>
     <string name="diff_identical">相同</string>
-    <string name="diff_n_changes">%1$d 個不同的區塊</string>
+    <plurals name="diff_n_changes">
+        <item quantity="other">%1$d 個不同的區塊</item>
+    </plurals>
     <string name="pref_group_rf_and_auth">射頻通訊與驗證</string>
     <string name="pref_group_daily_and_keys">一般與金鑰檔案</string>
     <string name="pref_group_display_and_ui">外觀與語言</string>
@@ -708,7 +710,12 @@
     <string name="text_sector_trailer">磁區尾塊</string>
     <string name="text_new_key_file">新增金鑰檔案</string>
     <string name="text_unsaved">未儲存</string>
-    <string name="text_key_file_stats">%1$d 行 · %2$d 個金鑰</string>
+    <plurals name="text_key_file_lines">
+        <item quantity="other">%1$d 行</item>
+    </plurals>
+    <plurals name="text_key_file_keys">
+        <item quantity="other">%1$d 個金鑰</item>
+    </plurals>
     <string name="text_uid_log_count">共 %1$d 筆記錄（最新的在前）</string>
     <string name="action_copy_all">全部複製</string>
     <string name="action_back">返回</string>

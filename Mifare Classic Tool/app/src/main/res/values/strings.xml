@@ -723,7 +723,10 @@
     <string name="diff_only_in_dump1">Only in Dump 1</string>
     <string name="diff_only_in_dump2">Only in Dump 2</string>
     <string name="diff_identical">Identical</string>
-    <string name="diff_n_changes">%1$d differing blocks</string>
+    <plurals name="diff_n_changes">
+        <item quantity="one">%1$d differing block</item>
+        <item quantity="other">%1$d differing blocks</item>
+    </plurals>
     <string name="pref_group_rf_and_auth">RF Communication &amp; Authentication</string>
     <string name="pref_group_daily_and_keys">General &amp; Key Files</string>
     <string name="pref_group_display_and_ui">Display &amp; Language</string>
@@ -747,7 +750,14 @@
     <string name="text_sector_trailer">Sector trailer</string>
     <string name="text_new_key_file">New key file</string>
     <string name="text_unsaved">Unsaved</string>
-    <string name="text_key_file_stats">%1$d lines · %2$d keys</string>
+    <plurals name="text_key_file_lines">
+        <item quantity="one">%1$d line</item>
+        <item quantity="other">%1$d lines</item>
+    </plurals>
+    <plurals name="text_key_file_keys">
+        <item quantity="one">%1$d key</item>
+        <item quantity="other">%1$d keys</item>
+    </plurals>
     <string name="text_uid_log_count">Entries: %1$d (newest first)</string>
     <string name="action_copy_all">Copy all</string>
     <string name="action_back">Back</string>

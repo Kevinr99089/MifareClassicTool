@@ -668,7 +668,11 @@
     <string name="diff_only_in_dump1">Apenas no dump 1</string>
     <string name="diff_only_in_dump2">Apenas no dump 2</string>
     <string name="diff_identical">Idêntico</string>
-    <string name="diff_n_changes">%1$d blocos diferentes</string>
+    <plurals name="diff_n_changes">
+        <item quantity="one">%1$d bloco diferente</item>
+        <item quantity="many">%1$d de blocos diferentes</item>
+        <item quantity="other">%1$d blocos diferentes</item>
+    </plurals>
     <string name="pref_group_rf_and_auth">Comunicação RF e autenticação</string>
     <string name="pref_group_daily_and_keys">Geral e ficheiros de chaves</string>
     <string name="pref_group_display_and_ui">Aparência e idioma</string>
@@ -692,7 +696,16 @@
     <string name="text_sector_trailer">Trailer do setor</string>
     <string name="text_new_key_file">Novo ficheiro de chaves</string>
     <string name="text_unsaved">Não guardado</string>
-    <string name="text_key_file_stats">%1$d linhas · %2$d chaves</string>
+    <plurals name="text_key_file_lines">
+        <item quantity="one">%1$d linha</item>
+        <item quantity="many">%1$d de linhas</item>
+        <item quantity="other">%1$d linhas</item>
+    </plurals>
+    <plurals name="text_key_file_keys">
+        <item quantity="one">%1$d chave</item>
+        <item quantity="many">%1$d de chaves</item>
+        <item quantity="other">%1$d chaves</item>
+    </plurals>
     <string name="text_uid_log_count">Entradas: %1$d (as mais recentes primeiro)</string>
     <string name="action_copy_all">Copiar tudo</string>
     <string name="action_back">Voltar</string>

@@ -516,7 +516,9 @@
     <string name="diff_only_in_dump1">仅在转储 1 中</string>
     <string name="diff_only_in_dump2">仅在转储 2 中</string>
     <string name="diff_identical">相同</string>
-    <string name="diff_n_changes">%1$d 个不同的块</string>
+    <plurals name="diff_n_changes">
+        <item quantity="other">%1$d 个不同的块</item>
+    </plurals>
     <string name="pref_group_rf_and_auth">射频通信与认证</string>
     <string name="pref_group_daily_and_keys">常规与密钥文件</string>
     <string name="pref_group_display_and_ui">外观与语言</string>
@@ -540,7 +542,12 @@
     <string name="text_sector_trailer">扇区尾块</string>
     <string name="text_new_key_file">新建密钥文件</string>
     <string name="text_unsaved">未保存</string>
-    <string name="text_key_file_stats">%1$d 行 · %2$d 个密钥</string>
+    <plurals name="text_key_file_lines">
+        <item quantity="other">%1$d 行</item>
+    </plurals>
+    <plurals name="text_key_file_keys">
+        <item quantity="other">%1$d 个密钥</item>
+    </plurals>
     <string name="text_uid_log_count">共 %1$d 条记录（最新在前）</string>
     <string name="action_copy_all">全部复制</string>
     <string name="action_back">返回</string>
