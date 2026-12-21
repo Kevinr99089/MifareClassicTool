@@ -1,5 +1,5 @@
 plugins {
-    id 'com.android.application' version '9.2.0'
+    id 'com.android.application' version '9.5.3'
     id 'org.jetbrains.kotlin.android' version '2.5.0'
     id 'org.jetbrains.kotlin.plugin.compose' version '2.5.0'
 }
@@ -49,9 +49,9 @@ dependencies {
     // Compose 1.13+ requires API level 24.
     def composeVersion = '1.12.1'
     implementation "androidx.core:core-ktx:1.19.1"
-    implementation "androidx.preference:preference:1.2.1"
+    implementation "androidx.preference:preference-ktx:1.2.1"
     implementation "androidx.appcompat:appcompat:1.8.0"
-    implementation "androidx.activity:activity-compose:1.13.0"
+    implementation "androidx.activity:activity-compose:1.13.1"
     implementation "androidx.compose.ui:ui:$composeVersion"
     // Material 3 1.5+ requires API level 24.
     implementation "androidx.compose.material3:material3:1.4.0"
