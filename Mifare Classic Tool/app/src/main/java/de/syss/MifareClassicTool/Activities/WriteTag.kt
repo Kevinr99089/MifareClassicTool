@@ -1205,9 +1205,7 @@ class WriteTag : BasicActivity() {
             return
         }
 
-        try {
-            s.vbValue.toInt()
-        } catch (e: Exception) {
+        if (s.vbValue.toIntOrNull() == null) {
             Toast.makeText(this, R.string.info_value_too_big, Toast.LENGTH_LONG).show()
             return
         }

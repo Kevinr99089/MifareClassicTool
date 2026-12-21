@@ -18,7 +18,6 @@
 package de.syss.MifareClassicTool.Activities
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.content.Intent
 import android.nfc.tech.MifareClassic
 import android.os.Bundle

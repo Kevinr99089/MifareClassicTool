@@ -1,6 +1,5 @@
 package de.syss.MifareClassicTool.ui.accesscondition
 
-import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -66,7 +65,6 @@ fun AccessConditionScreen(
     val resources = LocalResources.current
     var acText by remember { mutableStateOf("") }
     var isKeyBReadable by remember { mutableStateOf(true) }
-    var wasKeyBReadable by remember { mutableStateOf(false) }
 
     // mACMatrix: 3 rows (C1-C3) x 4 columns (Blocks 0-2, Block 3 Sector Trailer)
     var acMatrix by remember {
