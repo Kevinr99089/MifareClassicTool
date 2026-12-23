@@ -63,6 +63,10 @@ data class PreferencesUiState(
     val themeOptions: List<String> = emptyList()
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.Preferences] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun PreferencesScreen(
     state: PreferencesUiState,

@@ -64,7 +64,7 @@ enum class WriteMode(val tag: String) {
 
 /**
  * Text inputs of the [WriteTagScreen]. Everything the user types is kept in the
- * Activity's [WriteTagUiState], which replaces the former XML EditTexts.
+ * [WriteTagUiState] of the activity.
  */
 enum class WriteField {
     BLOCK_SECTOR,
@@ -152,8 +152,9 @@ data class WriteTagUiState(
 )
 
 /**
- * Compose replacement for the legacy activity_write_tag.xml form. The header
- * ([WriteTagShell]) stays fixed at the top, the six mode sections scroll below.
+ * Screen of the [de.syss.MifareClassicTool.Activities.WriteTag] activity.
+ * The header ([WriteTagShell]) stays fixed at the top, the six write modes
+ * scroll below.
  */
 @Composable
 fun WriteTagScreen(
@@ -519,6 +520,10 @@ fun WriteTagScreen(
     }
 }
 
+/**
+ * A card for one write mode (e.g. "Write Block"). The content of the card
+ * is only shown if the mode is selected.
+ */
 @Composable
 private fun WriteModeCard(
     mode: WriteMode,
@@ -582,6 +587,9 @@ private fun WriteModeCard(
     }
 }
 
+/**
+ * A row with a label and a text field.
+ */
 @Composable
 private fun WriteFieldRow(
     label: String,
@@ -615,6 +623,9 @@ private fun WriteFieldRow(
     }
 }
 
+/**
+ * A checkbox with a label.
+ */
 @Composable
 private fun CheckRow(
     label: String,
@@ -633,6 +644,9 @@ private fun CheckRow(
     }
 }
 
+/**
+ * A small info button showing more information about an option.
+ */
 @Composable
 private fun InfoIconButton(onClick: () -> Unit) {
     IconButton(
@@ -647,8 +661,7 @@ private fun InfoIconButton(onClick: () -> Unit) {
 }
 
 /**
- * Modal progress. Replaces the legacy indeterminate AlertDialog + ProgressBar,
- * so every long write uses the same Material 3 progress style.
+ * Modal progress dialog shown during long write operations.
  */
 @Composable
 private fun WriteProgressDialog(progress: WriteProgress) {
@@ -695,6 +708,10 @@ private fun WriteProgressDialog(progress: WriteProgress) {
     }
 }
 
+/**
+ * Show the dialog currently requested by the [de.syss.MifareClassicTool.Activities.WriteTag] activity
+ * (confirm, info, sector chooser or write issues).
+ */
 @Composable
 private fun WriteTagDialogHost(
     dialog: WriteDialog,

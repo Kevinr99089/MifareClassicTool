@@ -375,8 +375,7 @@ class MainMenu : AppCompatActivity() {
     }
 
     /**
-     * Close the current startup dialog (like a click on a button of
-     * a legacy AlertDialog does).
+     * Close the current startup dialog.
      */
     private fun closeStartUpDialog() {
         mStartUpDialog.value = null
@@ -401,8 +400,6 @@ class MainMenu : AppCompatActivity() {
 
     /**
      * Show the dialog of the current startup node (if any).
-     * Button actions and cancel behavior are the same as the ones of
-     * the legacy dialogs.
      */
     @Composable
     private fun StartUpDialogs() {

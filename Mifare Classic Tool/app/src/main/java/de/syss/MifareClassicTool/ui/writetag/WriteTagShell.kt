@@ -17,9 +17,8 @@ import de.syss.MifareClassicTool.R
 import de.syss.MifareClassicTool.ui.components.MctTopAppBar
 
 /**
- * Material 3 shell for the legacy WriteTag native form.
- * Only the top bar and a pure display-only safety notice live here; the native
- * XML form and every write entry point are preserved unchanged beneath it.
+ * Header of the [de.syss.MifareClassicTool.Activities.WriteTag] screen:
+ * the top bar and a notice that writing may overwrite existing data.
  */
 @Composable
 fun WriteTagShell(onBackClick: () -> Unit) {

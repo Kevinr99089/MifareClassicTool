@@ -53,6 +53,10 @@ data class DecodedSectorAc(
     val trailer: List<TrailerAcPermission> = emptyList()
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.AccessConditionDecoder] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun AccessConditionDecoderScreen(
     sectors: List<DecodedSectorAc>,
@@ -256,6 +260,9 @@ fun AccessConditionDecoderScreen(
     }
 }
 
+/**
+ * A small badge showing which key is needed for an operation.
+ */
 @Composable
 private fun PermissionBadge(
     text: String,

@@ -48,11 +48,9 @@ import java.util.HashMap
 import java.util.HashSet
 
 /**
- * Write data to tag. The user can choose to write a single block of data,
- * a dump, or factory format a tag.
- *
- * The UI is written in Jetpack Compose (Material 3). The write
- * logic (key map creation, safety checks, MCReader calls) is unchanged.
+ * Write data to tag. The user can choose to write
+ * a single block of data or to write a dump to a tag providing its keys
+ * or to factory format a tag.
  * @author Gerhard Klostermeier
  */
 class WriteTag : BasicActivity() {
@@ -199,6 +197,11 @@ class WriteTag : BasicActivity() {
         outState.putString(SIS_VTR_ADDRESS, s.vtrAddress)
     }
 
+    /**
+     * Restore the user input after the activity was recreated
+     * (e.g. after a screen rotation).
+     * @param inState The saved state of the activity.
+     */
     private fun restoreUiState(inState: Bundle) {
         val modeName = inState.getString(SIS_MODE)
         val restoredMode = WriteMode.entries.firstOrNull { it.name == modeName }
@@ -225,6 +228,11 @@ class WriteTag : BasicActivity() {
         )
     }
 
+    /**
+     * Update the user input of a text field.
+     * @param field The changed field.
+     * @param value The new value of the field.
+     */
     private fun onFieldChange(field: WriteField, value: String) {
         val s = mUiState.value
         mUiState.value = when (field) {
@@ -248,6 +256,14 @@ class WriteTag : BasicActivity() {
     // Dialogs (state driven, rendered by WriteTagScreen)
     // ---------------------------------------------------------------------
 
+    /**
+     * Show a dialog the user has to confirm.
+     * @param title Title of the dialog.
+     * @param message Message of the dialog.
+     * @param confirmText Text of the confirm button.
+     * @param cancellable True if the dialog has a cancel button.
+     * @param onConfirm Will be called if the user confirms the dialog.
+     */
     private fun showConfirm(
         title: String,
         message: CharSequence,
@@ -261,11 +277,20 @@ class WriteTag : BasicActivity() {
         )
     }
 
+    /**
+     * Show a dialog with information for the user.
+     * @param title Title of the dialog.
+     * @param message Message of the dialog.
+     */
     private fun showInfo(title: String, message: CharSequence) {
         mPendingConfirm = null
         mUiState.value = mUiState.value.copy(dialog = WriteDialog.Info(title, message))
     }
 
+    /**
+     * Handle the confirmation of the dialog currently shown (sector chooser,
+     * write issues or a confirm dialog).
+     */
     private fun onDialogConfirm() {
         val dialog = mUiState.value.dialog
         mUiState.value = mUiState.value.copy(dialog = null)
@@ -288,6 +313,9 @@ class WriteTag : BasicActivity() {
         }
     }
 
+    /**
+     * Close the dialog currently shown and discard the pending action.
+     */
     private fun onDialogDismiss() {
         mPendingConfirm = null
         mPendingWriteSafe = null
@@ -300,6 +328,15 @@ class WriteTag : BasicActivity() {
     // Activity results (unchanged flow, only entry points renamed)
     // ---------------------------------------------------------------------
 
+    /**
+     * Handle incoming results from [KeyMapCreator] or
+     * [FileChooser].
+     * @see writeBlock
+     * @see checkDumpAgainstTag
+     * @see checkDumpAndShowSectorChooserDialog
+     * @see createFactoryFormattedDump
+     * @see writeValueBlock
+     */
     private fun onResult(requestCode: Int, resultCode: Int, data: Intent?) {
         var ckmError = -1
 
@@ -358,6 +395,16 @@ class WriteTag : BasicActivity() {
     // Write block
     // ---------------------------------------------------------------------
 
+    /**
+     * Check the user input and, if necessary, possible issues with block 0.
+     * If everything is O.K., show the [KeyMapCreator] with predefined mapping range
+     * (see [createKeyMapForBlock]).
+     * After a key map was created, [writeBlock] will be triggered.
+     * @see KeyMapCreator
+     * @see checkBlock0
+     * @see checkAccessConditions
+     * @see createKeyMapForBlock
+     */
     private fun onWriteBlockClick() {
         val s = mUiState.value
         if (!checkSectorAndBlock(s.blockSector, s.blockNumber)) {
@@ -399,6 +446,14 @@ class WriteTag : BasicActivity() {
         }
     }
 
+    /**
+     * Check the user input of the sector and the block field. This is a
+     * helper function for [onWriteBlockClick] and
+     * [onWriteValueClick].
+     * @param sectorText Sector input field.
+     * @param blockText Block input field.
+     * @return True if both values are okay. False otherwise.
+     */
     private fun checkSectorAndBlock(sectorText: String, blockText: String): Boolean {
         if (sectorText.isEmpty() || blockText.isEmpty() ||
             !sectorText.all { it.isDigit() } || !blockText.all { it.isDigit() }
@@ -419,6 +474,12 @@ class WriteTag : BasicActivity() {
         return true
     }
 
+    /**
+     * Display information about writing to the manufacturer block and
+     * optionally create a key map for the first sector.
+     * @param createKeyMap If true [createKeyMapForBlock]
+     * will be triggered the time the user confirms the dialog.
+     */
     private fun showWriteManufInfo(createKeyMap: Boolean) {
         if (createKeyMap) {
             showConfirm(
@@ -439,6 +500,16 @@ class WriteTag : BasicActivity() {
         }
     }
 
+    /**
+     * Check if block 0 data is valid and show a error message if needed.
+     * @param block0 Hex string of block 0.
+     * @param showToasts If true, show error mesages as toast.
+     * @return
+     * - 0 - Everything is O.K.
+     * - 1 - There is no tag.
+     * - 2 - BCC is not valid.
+     * - 3 - SAK or ATQA is not valid.
+     */
     private fun checkBlock0(block0: String, showToasts: Boolean): Int {
         val reader = Common.checkForTagAndCreateReader(this) ?: return 1
         reader.close()
@@ -467,6 +538,16 @@ class WriteTag : BasicActivity() {
         return 0
     }
 
+    /**
+     * Check if the Access Conditions of a Sector Trailer are correct and
+     * if they are irreversible (shows a error message if needed).
+     * @param sectorTrailer The Sector Trailer as hex string.
+     * @param showToasts If true, show error mesages as toast.
+     * @return
+     * - 0 - Everything is O.K.
+     * - 1 - The Access Conditions are invalid.
+     * - 2 - The Access Conditions are irreversible.
+     */
     private fun checkAccessConditions(sectorTrailer: String, showToasts: Boolean): Int {
         val acBytes = Common.hex2Bytes(sectorTrailer.substring(12, 18))
         val acMatrix = Common.acBytesToACMatrix(acBytes)
@@ -490,6 +571,10 @@ class WriteTag : BasicActivity() {
         return 0
     }
 
+    /**
+     * Display information about using custom Access Conditions for all
+     * sectors of the dump.
+     */
     private fun showStaticAcInfo() {
         showInfo(
             getString(R.string.dialog_static_ac_title),
@@ -497,6 +582,18 @@ class WriteTag : BasicActivity() {
         )
     }
 
+    /**
+     * Helper function for [onWriteBlockClick] and
+     * [onWriteValueClick] to show
+     * the [KeyMapCreator].
+     * @param sector The sector for the mapping range of
+     * [KeyMapCreator]
+     * @param isValueBlock If true, the key map will be created for a Value
+     * Block ([writeValueBlock]).
+     * @see KeyMapCreator
+     * @see onWriteBlockClick
+     * @see onWriteValueClick
+     */
     private fun createKeyMapForBlock(sector: Int, isValueBlock: Boolean) {
         val intent = Intent(this, KeyMapCreator::class.java)
         intent.putExtra(KeyMapCreator.EXTRA_KEYS_DIR, Common.getFile(Common.KEYS_DIR).absolutePath)
@@ -518,6 +615,13 @@ class WriteTag : BasicActivity() {
         }
     }
 
+    /**
+     * Start the [KeyMapCreator] with a predefined range range of sectors.
+     * @param fromSector Sector to start from.
+     * @param toSector Last sector of the key map.
+     * @param requestCode Result code handled in [onResult].
+     * @param buttonText Text for the button.
+     */
     private fun createKeyMapForRange(
         fromSector: Int, toSector: Int, requestCode: Int,
         buttonText: String
@@ -531,6 +635,13 @@ class WriteTag : BasicActivity() {
         mActivityResults.launch(intent, requestCode)
     }
 
+    /**
+     * Called from [onResult]
+     * after a key map was created, this method tries to write the given
+     * data to the tag. Possible errors are displayed to the user via Toast.
+     * @see onResult
+     * @see onWriteBlockClick
+     */
     private fun writeBlock() {
         val s = mUiState.value
         val sector = s.blockSector.toIntOrNull() ?: return
@@ -592,6 +703,24 @@ class WriteTag : BasicActivity() {
     // Write dump
     // ---------------------------------------------------------------------
 
+    /**
+     * Regular behavior: Check input, open a file chooser ([FileChooser])
+     * to select a dump and wait for its result in
+     * [onResult].
+     * This method triggers the call chain: open [FileChooser]
+     * (this method) -> read dump ([readDumpFromFile])
+     * -> check dump ([checkDumpAndShowSectorChooserDialog]) ->
+     * open [KeyMapCreator] ([createKeyMapForDump])
+     * -> run [checkDumpAgainstTag] -> run
+     * [writeDump].
+     * Behavior if the dump is already there (from the [DumpEditor]):
+     * The same as before except the call chain will directly start from
+     * [checkDumpAndShowSectorChooserDialog].
+     * (The static Access Conditions will be checked in any case, if the
+     * option is enabled.)
+     * @see FileChooser
+     * @see onResult
+     */
     private fun onWriteDumpClick() {
         val s = mUiState.value
         if (s.staticAcEnabled) {
@@ -621,6 +750,12 @@ class WriteTag : BasicActivity() {
         }
     }
 
+    /**
+     * Read the dump and call [checkDumpAndShowSectorChooserDialog].
+     * @param pathToDump path and filename of the dump
+     * (selected by [FileChooser]).
+     * @see checkDumpAndShowSectorChooserDialog
+     */
     private fun readDumpFromFile(pathToDump: String) {
         val file = File(pathToDump)
         val dump = Common.readFileLineByLine(file, false, this)
@@ -629,6 +764,21 @@ class WriteTag : BasicActivity() {
         }
     }
 
+    /**
+     * Triggered after the dump was selected (by [FileChooser])
+     * and read (by [readDumpFromFile]), this method saves
+     * the data including its position in [mDumpWithPos].
+     * If the "use static Access Condition" option is enabled, all the ACs
+     * will be replaced by the static ones. After this it will show a dialog
+     * in which the user can choose the sectors he wants
+     * to write. When the sectors are chosen, this method calls
+     * [createKeyMapForDump] to create a key map for the present tag.
+     * @param dump Dump selected by [FileChooser] or directly
+     * from the [DumpEditor] (via an Intent with [EXTRA_DUMP])).
+     * @see KeyMapCreator
+     * @see createKeyMapForDump
+     * @see checkBlock0
+     */
     private fun checkDumpAndShowSectorChooserDialog(dump: Array<String>) {
         val err = Common.isValidDump(dump, false)
         if (err != 0) {
@@ -653,18 +803,33 @@ class WriteTag : BasicActivity() {
         )
     }
 
+    /**
+     * Select or unselect a sector in the sector chooser dialog.
+     * @param sector The sector.
+     * @param checked True to select the sector, False to unselect it.
+     */
     private fun onSectorToggle(sector: Int, checked: Boolean) {
         val dialog = mUiState.value.dialog as? WriteDialog.SectorChooser ?: return
         val selected = if (checked) dialog.selected + sector else dialog.selected - sector
         mUiState.value = mUiState.value.copy(dialog = dialog.copy(selected = selected))
     }
 
+    /**
+     * Select or unselect all sectors in the sector chooser dialog.
+     * @param checked True to select all sectors, False to unselect them.
+     */
     private fun onSectorSelectAll(checked: Boolean) {
         val dialog = mUiState.value.dialog as? WriteDialog.SectorChooser ?: return
         val selected = if (checked) dialog.sectors.toSet() else emptySet()
         mUiState.value = mUiState.value.copy(dialog = dialog.copy(selected = selected))
     }
 
+    /**
+     * Keep only the sectors the user has chosen in the sector chooser dialog
+     * and create a key map for them ([createKeyMapForDump]).
+     * @param selectedSectors The sectors the user wants to write.
+     * @see checkDumpAndShowSectorChooserDialog
+     */
     private fun applySectorChooser(selectedSectors: Set<Int>) {
         val dump = mChooserDump
         mChooserDump = null
@@ -692,6 +857,13 @@ class WriteTag : BasicActivity() {
         createKeyMapForDump()
     }
 
+    /**
+     * Check if the chosen sector or last sector of a dump is in the
+     * range of valid sectors (according to [Preferences]).
+     * @param context The context in error messages are displayed.
+     * @return True if the sector is in range, False if not. Also,
+     * if there was no tag False will be returned.
+     */
     private fun isSectorInRange(context: Context, isWriteBlock: Boolean): Boolean {
         val reader = Common.checkForTagAndCreateReader(this) ?: return false
         val lastValidSector = reader.sectorCount - 1
@@ -711,6 +883,13 @@ class WriteTag : BasicActivity() {
         return true
     }
 
+    /**
+     * Initialize [mDumpWithPos] and [mKeysFromDump] with the
+     * data from a dump. Transform the simple dump array into a structure (mDumpWithPos)
+     * where the sector and block information are known additionally.
+     * Blocks containing unknown data ("-") are dropped.
+     * @param dump The dump to initialize the mDumpWithPos with.
+     */
     private fun initDumpWithPosAndKeysFromDump(dump: Array<String>) {
         mDumpWithPos = HashMap()
         mKeysFromDump = HashSet()
@@ -756,6 +935,11 @@ class WriteTag : BasicActivity() {
         }
     }
 
+    /**
+     * Create a key map for the dump ([mDumpWithPos]).
+     * Also creates a temporary key file with keys from the dump to be used during mapping.
+     * @see KeyMapCreator
+     */
     private fun createKeyMapForDump() {
         val currentDump = mDumpWithPos ?: return
         val intent = Intent(this, KeyMapCreator::class.java)
@@ -772,6 +956,10 @@ class WriteTag : BasicActivity() {
         mActivityResults.launch(intent, CKM_WRITE_DUMP)
     }
 
+    /**
+     * Save keys from dump to be written in a temporary key file which then can be used
+     * by the [KeyMapCreator] as additional resource.
+     */
     private fun saveKeysFromDumpToTempKeyFile() {
         val keysFromDump = mKeysFromDump
         if (keysFromDump == null || keysFromDump.isEmpty()) {
@@ -784,6 +972,21 @@ class WriteTag : BasicActivity() {
         }
     }
 
+    /**
+     * Check if the tag is suitable for the dump ([mDumpWithPos]).
+     * This is done in four steps. The first check determines if the dump
+     * fits on the tag (size check). The second check determines if the keys for
+     * relevant sectors are known (key check). The third check determines if
+     * special blocks (block 0 and sector trailers) are correct. At last this
+     * method will check whether the keys with write privileges are known and if
+     * some blocks are read-only (write check).
+     * If some of these checks "fail", the user will get a report dialog
+     * with the two options to cancel the whole write process or to
+     * write as much as possible(call [writeDump]).
+     * @see MCReader.isWritableOnPositions
+     * @see Common.getOperationRequirements
+     * @see writeDump
+     */
     private fun checkDumpAgainstTag() {
         val reader = Common.checkForTagAndCreateReader(this)
         if (reader == null) {
@@ -963,10 +1166,23 @@ class WriteTag : BasicActivity() {
         }
     }
 
+    /**
+     * A helper function for [checkDumpAgainstTag] adding an item to
+     * the list of all blocks with write issues.
+     * This list will be displayed to the user in a dialog before writing.
+     * @param list The list in which to add the issue.
+     * @param position The position of the issue
+     * (e.g. "Sector 2, Block 3").
+     * @param reason The reason why the block can not be written.
+     */
     private fun addIssue(list: MutableList<WriteIssue>, position: String, reason: String) {
         list.add(WriteIssue(position, reason))
     }
 
+    /**
+     * This method is triggered by [checkDumpAgainstTag] and writes a dump
+     * to a tag.
+     */
     private fun writeDump(
         writeOnPos: HashMap<Int, HashMap<Int, Int>>,
         keyMap: SparseArray<Array<ByteArray?>>
@@ -1057,6 +1273,10 @@ class WriteTag : BasicActivity() {
     // Value block transfer restore
     // ---------------------------------------------------------------------
 
+    /**
+     * Validate all inputs for the Value Block transfer/restore option and show key map creator.
+     * @see KeyMapCreator
+     */
     private fun onValueBlockTransferRestoreClick() {
         val s = mUiState.value
         if (!checkSectorAndBlock(s.vtrStagingSector, s.vtrStagingBlock)) return
@@ -1118,11 +1338,19 @@ class WriteTag : BasicActivity() {
         }
     }
 
+    /**
+     * Open the clone UID tool.
+     * @see KeyMapCreator
+     */
     private fun onCloneUidClick() {
         val intent = Intent(this, CloneUidTool::class.java)
         startActivity(intent)
     }
 
+    /**
+     * Open key map creator.
+     * @see KeyMapCreator
+     */
     private fun onFactoryFormatClick() {
         val intent = Intent(this, KeyMapCreator::class.java)
         intent.putExtra(KeyMapCreator.EXTRA_KEYS_DIR, Common.getFile(Common.KEYS_DIR).absolutePath)
@@ -1135,6 +1363,14 @@ class WriteTag : BasicActivity() {
         mActivityResults.launch(intent, CKM_FACTORY_FORMAT)
     }
 
+    /**
+     * Create an factory formatted, empty dump with a size matching
+     * the current tag size and then call [checkDumpAgainstTag].
+     * Factory (default) MIFARE Classic Access Conditions are: 0xFF0780XX
+     * XX = General purpose byte (GPB): Most of the time 0x69. At the end of
+     * an Tag XX = 0xBC.
+     * @see checkDumpAgainstTag
+     */
     private fun createFactoryFormattedDump() {
         mDumpWithPos = HashMap()
         val currentTag = Common.getTag()
@@ -1192,6 +1428,14 @@ class WriteTag : BasicActivity() {
     // Write value block
     // ---------------------------------------------------------------------
 
+    /**
+     * Check the user input and (if correct) show the
+     * [KeyMapCreator] with predefined mapping range
+     * (see [createKeyMapForBlock]).
+     * After a key map was created [writeValueBlock] will be triggered.
+     * @see KeyMapCreator
+     * @see checkSectorAndBlock
+     */
     private fun onWriteValueClick() {
         val s = mUiState.value
         if (!checkSectorAndBlock(s.vbSector, s.vbBlock)) {
@@ -1213,6 +1457,14 @@ class WriteTag : BasicActivity() {
         createKeyMapForBlock(sector, true)
     }
 
+    /**
+     * Called from [onResult]
+     * after a key map was created, this method tries to increment or
+     * decrement the Value Block. Possible errors are displayed to the
+     * user via Toast.
+     * @see onResult
+     * @see onWriteValueClick
+     */
     private fun writeValueBlock() {
         val s = mUiState.value
         val reader = Common.checkForTagAndCreateReader(this) ?: return
@@ -1257,6 +1509,13 @@ class WriteTag : BasicActivity() {
         finish()
     }
 
+    /**
+     * Encode a value in the Value Block format (value, inverted value, value,
+     * address, inverted address, address, inverted address).
+     * @param value The value.
+     * @param addr The address byte.
+     * @return The Value Block (16 bytes).
+     */
     private fun encodeValueBlock(value: Int, addr: Int): ByteArray {
         val v = ByteBuffer.allocate(4).putInt(Integer.reverseBytes(value)).array()
         val nv = ByteBuffer.allocate(4).putInt(Integer.reverseBytes(value.inv())).array()
@@ -1273,6 +1532,11 @@ class WriteTag : BasicActivity() {
         return out
     }
 
+    /**
+     * Use the key map to validate permissions for the Value Block transfer/restore operation
+     * and then perform the operation using
+     * [MCReader.valueTransferRestore].
+     */
     private fun runValueTransferRestore() {
         val s = mUiState.value
         val stagingSector = s.vtrStagingSector.toInt()

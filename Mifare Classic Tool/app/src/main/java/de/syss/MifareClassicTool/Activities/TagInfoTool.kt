@@ -40,8 +40,8 @@ import de.syss.MifareClassicTool.ui.theme.MctTheme
 
 /**
  * Display tag info like technology, size, sector count, etc.
- * Retains BasicActivity NFC foreground dispatch, onNewIntent tag parsing,
- * and MIFARE Classic hardware support validation.
+ * This is the only thing a user can do with a device that does not support
+ * MIFARE Classic.
  * @author Gerhard Klostermeier
  */
 class TagInfoTool : BasicActivity() {
@@ -90,6 +90,9 @@ class TagInfoTool : BasicActivity() {
         }
     }
 
+    /**
+     * Show a dialog with further information.
+     */
     private fun showReadMoreDialog() {
         val support = mMfcSupportState.intValue
         var titleID = 0
@@ -109,6 +112,11 @@ class TagInfoTool : BasicActivity() {
         mReadMoreDialog.value = Pair(titleID, messageID)
     }
 
+    /**
+     * Update and display the tag information.
+     * If there is no MIFARE Classic support, a warning will be shown.
+     * @param tag A Tag from an NFC Intent.
+     */
     private fun updateTagInfo(tag: Tag?) {
         if (tag != null) {
             val nfca = NfcA.get(tag)

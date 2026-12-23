@@ -29,8 +29,12 @@ import de.syss.MifareClassicTool.ui.valueblock.ValueBlocksToIntScreen
 import java.nio.ByteBuffer
 
 /**
- * Display value blocks in human readable integer format.
- * Retains BasicActivity NFC foreground dispatch and Intent EXTRA_VB contract.
+ * Display value blocks in a way a user can read easily (as integer).
+ * NXP has PDFs describing what value blocks are.
+ * Google something like "nxp MIFARE classic value blocks",
+ * if you want to have a closer look.
+ * This Activity will be shown from the [DumpEditor], if the user
+ * clicks the corresponding menu item.
  * @author Gerhard Klostermeier
  */
 class ValueBlocksToInt : BasicActivity() {

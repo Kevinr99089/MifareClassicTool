@@ -50,6 +50,10 @@ import de.syss.MifareClassicTool.ui.components.MctSectionCard
 import de.syss.MifareClassicTool.ui.components.MctTopAppBar
 import java.util.Locale
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.DataConversionTool] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun DataConversionScreen(
     onBackClick: () -> Unit
@@ -239,6 +243,10 @@ fun DataConversionScreen(
     }
 }
 
+/**
+ * A text field for one format (hex, ASCII, binary, ...) with a button
+ * to convert from this format to all other formats.
+ */
 @Composable
 private fun ConversionFieldRow(
     label: String,

@@ -39,8 +39,7 @@ import java.util.Random
 /**
  * Clone UID to "magic tag gen2". The gen2 magic tags allow direct write to
  * block 0 without the need for special "backdoor" commands.
- * Retains BasicActivity NFC foreground dispatch and zero automated physical write guarantees.
- * @author Slawomir Jasek and Gerhard Klostermeier
+ * @author Slawomir Jasek slawomir.jasek@smartlockpicking.com and Gerhard Klostermeier
  */
 class CloneUidTool : BasicActivity() {
 
@@ -129,6 +128,11 @@ class CloneUidTool : BasicActivity() {
         }
     }
 
+    /**
+     * Calculate the BCC of the UID and create block 0
+     * (manufacturer block) by concatenating UID, BCC and the
+     * rest of block 0 ([mBlock0Rest]).
+     */
     private fun onCalculateBlock0() {
         val state = mUiState.value
         val uid = state.uidInput.trim()
@@ -180,6 +184,10 @@ class CloneUidTool : BasicActivity() {
         )
     }
 
+    /**
+     * Check and write block 0 (manufacturer block) with [mBlock0Complete]
+     * containing the cloned UID.
+     */
     private fun writeManufacturerBlock() {
         val state = mUiState.value
         val keyB = state.useKeyB
@@ -244,15 +252,31 @@ class CloneUidTool : BasicActivity() {
         reader.close()
     }
 
+    /**
+     * Show a warning dialog to inform the user, he is about to write what may be
+     * invalid data to block 0. On ignore, continue with writing. On cancel, reset
+     * the clone process.
+     * @see writeManufacturerBlock
+     * @see mIgnoreIncorrectBlock0
+     * @see mStatus
+     */
     private fun showBlock0Warning() {
         mShowBlock0Warning.value = true
     }
 
+    /**
+     * Append a text to the status log.
+     * @param text The text to append to the status log.
+     */
     private fun appendToLog(text: String) {
         val currentLogs = mUiState.value.statusLogs
         mUiState.value = mUiState.value.copy(statusLogs = currentLogs + text)
     }
 
+    /**
+     * Show the warning dialog about writing block 0 (if needed).
+     * @see showBlock0Warning
+     */
     @Composable
     private fun RenderInfoDialogs() {
         if (!mShowBlock0Warning.value) {

@@ -23,8 +23,7 @@ import de.syss.MifareClassicTool.ui.conversion.DataConversionScreen
 import de.syss.MifareClassicTool.ui.theme.MctTheme
 
 /**
- * Convert data from formats like ASCII/hex/bin to each other using Jetpack Compose Material 3.
- * Retains BasicActivity NFC lifecycle and hardware contract.
+ * Convert data from formats like ASCII/hex/bin to each other.
  * @author Gerhard Klostermeier
  */
 class DataConversionTool : BasicActivity() {

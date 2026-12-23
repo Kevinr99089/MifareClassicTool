@@ -36,6 +36,10 @@ data class DecodedValueBlockItem(
     val rawHex: String
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.ValueBlocksToInt] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun ValueBlocksToIntScreen(
     items: List<DecodedValueBlockItem>,

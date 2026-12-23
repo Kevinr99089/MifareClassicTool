@@ -72,6 +72,10 @@ data class ExportFormatRequest(
     val token: Long
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.ImportExportTool] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun ImportExportScreen(
     onBackClick: () -> Unit,

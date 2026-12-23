@@ -24,7 +24,6 @@ import de.syss.MifareClassicTool.ui.theme.MctTheme
 
 /**
  * In-App (offline) help and info.
- * Retains BasicActivity NFC foreground dispatch and offline HTML WebView rendering.
  * @author Gerhard Klostermeier
  */
 class HelpAndInfo : BasicActivity() {

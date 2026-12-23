@@ -38,8 +38,6 @@ import java.util.Locale
 
 /**
  * A tool to show the difference between two dumps.
- * Retains BasicActivity NFC foreground dispatch, MCDiffUtils algorithm,
- * Intent EXTRA_DUMP contract, and FileChooser navigation.
  * @author Gerhard Klostermeier
  */
 class DiffTool : BasicActivity() {
@@ -60,6 +58,15 @@ class DiffTool : BasicActivity() {
         private const val SIS_DUMP1_FROM_EDITOR = "diff_dump1_from_editor"
         private const val SIS_HIDE_IDENTICAL = "diff_hide_identical"
 
+        /**
+         * Convert the format of an dump.
+         * @param dump A dump in the same format a dump file is.
+         * (with no comments, not multiple dumps (appended) and validated by
+         * [Common.isValidDump])
+         * @return The dump in a key value pair format. The key is the sector
+         * number. The value is an String array. Each field of the array
+         * represents a block.
+         */
         @JvmStatic
         fun convertDumpFormat(dump: Array<String>): SparseArray<Array<String>> {
             val ret = SparseArray<Array<String>>()
@@ -144,6 +151,15 @@ class DiffTool : BasicActivity() {
         }
     }
 
+    /**
+     * Handle the [FileChooser] results from [onChooseDump1]
+     * and [onChooseDump2] by calling
+     * [processChosenDump] and updating the UI and member vars.
+     * Then [runDiff] will be called.
+     * @see FileChooser
+     * @see runDiff
+     * @see processChosenDump
+     */
     private fun onResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             FILE_CHOOSER_DUMP_FILE_1 -> {
@@ -163,6 +179,10 @@ class DiffTool : BasicActivity() {
         }
     }
 
+    /**
+     * Run diff if there are two dumps and show the result in the GUI.
+     * @see MCDiffUtils.diffIndices
+     */
     private fun runDiff() {
         val dump1 = mDump1
         val dump2 = mDump2
@@ -291,24 +311,56 @@ class DiffTool : BasicActivity() {
         )
     }
 
+    /**
+     * Open [FileChooser] to select the first dump.
+     * @param view The View object that triggered the function
+     * (in this case the choose a dump button for dump 1).
+     * @see prepareFileChooserForDump
+     */
     @Suppress("UNUSED_PARAMETER")
     fun onChooseDump1(view: View? = null) {
         val intent = prepareFileChooserForDump()
         mActivityResults.launch(intent, FILE_CHOOSER_DUMP_FILE_1)
     }
 
+    /**
+     * Open [FileChooser] to select the second dump.
+     * @param view The View object that triggered the function
+     * (in this case the choose a dump button for dump 2).
+     * @see prepareFileChooserForDump
+     */
     @Suppress("UNUSED_PARAMETER")
     fun onChooseDump2(view: View? = null) {
         val intent = prepareFileChooserForDump()
         mActivityResults.launch(intent, FILE_CHOOSER_DUMP_FILE_2)
     }
 
+    /**
+     * Run diff if the Hide Identical Sectors option is changed.
+     * @see runDiff
+     */
     @Suppress("UNUSED_PARAMETER")
     fun onHideIdenticalChanged(view: View? = null) {
         mHideIdentical = !mHideIdentical
         runDiff()
     }
 
+    /**
+     * Get the [FileChooser.EXTRA_CHOSEN_FILE] from the Intend,
+     * read the file, check it for errors using
+     * [Common.isValidDump] and convert its format
+     * using [convertDumpFormat].
+     * This is a helper function for
+     * [onResult].
+     * @param data The Intent returned by the [FileChooser]
+     * @return The chosen dump in a key value pair format. The key is the sector
+     * number. The value is an String array. Each field of the array
+     * represents a block. If the dump was not valid null will be returned.
+     * @see Common.isValidDump
+     * @see Common.isValidDumpErrorToast
+     * @see Common.readFileLineByLine
+     * @see convertDumpFormat
+     */
     private fun processChosenDump(data: Intent): SparseArray<Array<String>>? {
         val path = data.getStringExtra(FileChooser.EXTRA_CHOSEN_FILE) ?: return null
         val file = File(path)
@@ -322,6 +374,13 @@ class DiffTool : BasicActivity() {
         }
     }
 
+    /**
+     * Create an Intent that will open the [FileChooser] and
+     * let the user select a dump file.
+     * This is a helper function for [onChooseDump1]
+     * and [onChooseDump2].
+     * @return An Intent for opening the [FileChooser].
+     */
     private fun prepareFileChooserForDump(): Intent {
         val intent = Intent(this, FileChooser::class.java)
         intent.putExtra(FileChooser.EXTRA_DIR, Common.getFile(Common.DUMPS_DIR).absolutePath)
@@ -340,6 +399,11 @@ class DiffTool : BasicActivity() {
         outState.putBoolean(SIS_HIDE_IDENTICAL, mHideIdentical)
     }
 
+    /**
+     * Restore the dumps, their names and their origin after the activity
+     * was recreated (e.g. after a screen rotation).
+     * @param savedInstanceState The saved state of the activity.
+     */
     private fun restoreDumps(savedInstanceState: Bundle) {
         savedInstanceState.getStringArray(SIS_DUMP1)?.let { mDump1 = convertDumpFormat(it) }
         savedInstanceState.getStringArray(SIS_DUMP2)?.let { mDump2 = convertDumpFormat(it) }

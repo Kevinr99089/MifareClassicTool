@@ -38,8 +38,20 @@ import java.util.Locale
 
 /**
  * A simple generic file chooser that lets the user choose a file from
- * a given directory.
- * Retains BasicActivity NFC foreground dispatch and Intent contract (EXTRA_CHOSEN_FILE, EXTRA_CHOSEN_FILENAME).
+ * a given directory. Optionally, it is also possible to delete files or to
+ * create new ones. This Activity should be called via startActivityForResult()
+ * with an Intent containing the [EXTRA_DIR].
+ * The result codes are:
+ * <ul>
+ * <li>[Activity.RESULT_OK] - Everything is O.K. The chosen file will be
+ * in the Intent ([EXTRA_CHOSEN_FILE]).</li>
+ * <li>1 - Directory from [EXTRA_DIR] does not
+ * exist.</li>
+ * <li>2 - No directory specified in Intent
+ * ([EXTRA_DIR])</li>
+ * <li>3 - RFU.</li>
+ * <li>4 - Directory from [EXTRA_DIR] is not a directory.</li>
+ * </ul>
  * @author Gerhard Klostermeier
  */
 class FileChooser : BasicActivity() {
@@ -132,6 +144,12 @@ class FileChooser : BasicActivity() {
         }
     }
 
+    /**
+     * Update the file list and the components that depend on it
+     * (e.g. disable the open file button if there is no file).
+     *
+     * @return True if directory is empty. False otherwise.
+     */
     private fun refreshFiles() {
         val path = mDir ?: return
         val currentIntent = intent
@@ -205,6 +223,15 @@ class FileChooser : BasicActivity() {
         )
     }
 
+    /**
+     * Finish the Activity with an Intent containing
+     * [EXTRA_CHOSEN_FILE] and [EXTRA_CHOSEN_FILENAME] as result.
+     * The Activity that started the file chooser gets this result through
+     * the Activity Result API ([registerActivityResults]).
+     *
+     * @see EXTRA_CHOSEN_FILE
+     * @see EXTRA_CHOSEN_FILENAME
+     */
     private fun chooseSelectedFile() {
         val selectedName = mUiState.value.selectedFileName ?: return
         val currentDir = mDir ?: return
@@ -217,6 +244,10 @@ class FileChooser : BasicActivity() {
         finish()
     }
 
+    /**
+     * Ask the user for a file name, create this file and choose it.
+     * ([chooseSelectedFile]).
+     */
     private fun createNewFile(fileName: String) {
         val currentDir = mDir ?: return
         if (fileName.isEmpty() || fileName.contains("/")) {
@@ -236,6 +267,11 @@ class FileChooser : BasicActivity() {
         finish()
     }
 
+    /**
+     * Delete the selected file and update the file list.
+     *
+     * @see refreshFiles
+     */
     private fun deleteSelectedFile() {
         val selectedName = mUiState.value.selectedFileName ?: return
         val currentDir = mDir ?: return
@@ -244,6 +280,9 @@ class FileChooser : BasicActivity() {
         refreshFiles()
     }
 
+    /**
+     * Open the [ImportExportTool].
+     */
     private fun onImportExportFiles() {
         val returnIntent = Intent(this, ImportExportTool::class.java)
         startActivity(returnIntent)

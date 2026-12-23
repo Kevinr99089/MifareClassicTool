@@ -161,6 +161,10 @@ class DumpEditor : BasicActivity() {
         outState.putStringArray("lines", mLines)
     }
 
+    /**
+     * Ask the user to save the dump if there are unsaved changes.
+     * Otherwise, close the editor.
+     */
     private fun onBackClick() {
         if (mDumpChanged) {
             mUiState.value = mUiState.value.copy(showQuitDialog = true)
@@ -169,6 +173,9 @@ class DumpEditor : BasicActivity() {
         }
     }
 
+    /**
+     * Update the title of the editor with the UID or the file name of the dump.
+     */
     private fun refreshTitle() {
         val suffix = when {
             mUID != null -> " (UID: $mUID)"
@@ -202,6 +209,10 @@ class DumpEditor : BasicActivity() {
         refreshTitle()
     }
 
+    /**
+     * Build the color legend of the editor (UID, Value Blocks, keys, Access Conditions).
+     * @return The entries of the legend.
+     */
     private fun buildLegend(): List<DumpLegendEntry> {
         val color = { id: Int -> Color(ContextCompat.getColor(this, id)) }
         return listOf(
@@ -255,7 +266,12 @@ class DumpEditor : BasicActivity() {
         return sectors
     }
 
-    /** Same as the AllCaps filter of the legacy EditText. */
+    /**
+     * Update the text of a sector after the user changed it.
+     * All characters are converted to upper case.
+     * @param index The index of the sector in the editor.
+     * @param raw The new text of the sector.
+     */
     private fun onSectorTextChanged(index: Int, raw: String) {
         val cleaned = raw.uppercase(Locale.getDefault())
         val sectors = mUiState.value.sectors
@@ -309,6 +325,10 @@ class DumpEditor : BasicActivity() {
         return parts.subList(0, end)
     }
 
+    /**
+     * Run the action the user selected in the menu of the editor.
+     * @param action The selected action.
+     */
     private fun handleAction(action: DumpEditorAction) {
         when (action) {
             DumpEditorAction.SAVE -> saveDump()
@@ -369,6 +389,12 @@ class DumpEditor : BasicActivity() {
         )
     }
 
+    /**
+     * Save the pending dump or keys with the file name the user entered.
+     * If the file already exists, the user can choose to overwrite it
+     * or to append to it ([de.syss.MifareClassicTool.ui.components.MctSaveConflictDialog]).
+     * @param fileName The file name the user entered.
+     */
     private fun onSaveDialogConfirm(fileName: String) {
         val dialog = mUiState.value.saveDialog ?: return
         mUiState.value = mUiState.value.copy(saveDialog = null)
@@ -403,11 +429,18 @@ class DumpEditor : BasicActivity() {
         }
     }
 
+    /**
+     * Close the save dialog without saving.
+     */
     private fun onSaveDialogCancel() {
         mUiState.value = mUiState.value.copy(saveDialog = null)
         mCloseAfterSuccessfulSave = false
     }
 
+    /**
+     * Handle the choice of the user if the file to save already exists.
+     * @param action Replace the file, append to it or cancel.
+     */
     private fun onSaveConflictAction(action: SaveConflictAction) {
         val request = mUiState.value.saveConflict ?: return
         mUiState.value = mUiState.value.copy(saveConflict = null)
@@ -422,6 +455,15 @@ class DumpEditor : BasicActivity() {
         }
     }
 
+    /**
+     * Write the data to a file and inform the user about the result.
+     * @param file The file to save to.
+     * @param data The lines to save.
+     * @param isDump True if the data is a dump, False if it is a key file.
+     * @param append True to append the data to the file, False to replace it.
+     * @see Common.saveFile
+     * @see Common.saveFileAppend
+     */
     private fun persistSave(
         file: File,
         data: Array<String>,
@@ -442,6 +484,11 @@ class DumpEditor : BasicActivity() {
         }
     }
 
+    /**
+     * Set the state of [mDumpChanged] to false and close the
+     * editor if [mCloseAfterSuccessfulSave] is true (due to exiting
+     * with unsaved changes) after a successful save process.
+     */
     private fun onSaveSuccessful() {
         if (mCloseAfterSuccessfulSave) {
             finish()
@@ -450,10 +497,18 @@ class DumpEditor : BasicActivity() {
         mUiState.value = mUiState.value.copy(hasChanges = false)
     }
 
+    /**
+     * Reset the state of [mCloseAfterSuccessfulSave] to false if
+     * there was an error (or if the user hit cancel) during the save process.
+     */
     private fun onSaveFailure() {
         mCloseAfterSuccessfulSave = false
     }
 
+    /**
+     * Handle the choice of the user when leaving the editor with unsaved changes.
+     * @param action Save, don't save or cancel.
+     */
     private fun onQuitAction(action: DumpEditorQuitAction) {
         mUiState.value = mUiState.value.copy(showQuitDialog = false)
         when (action) {
@@ -595,21 +650,37 @@ class DumpEditor : BasicActivity() {
         }
     }
 
+    /**
+     * Open the Value Block decoder/encoder ([ValueBlockTool]).
+     * @see ValueBlockTool
+     */
     private fun openValueBlockTool() {
         val intent = Intent(this, ValueBlockTool::class.java)
         startActivity(intent)
     }
 
+    /**
+     * Open the Access Condition decoder/encoder ([AccessConditionTool]).
+     * @see AccessConditionTool
+     */
     private fun openAccessConditionTool() {
         val intent = Intent(this, AccessConditionTool::class.java)
         startActivity(intent)
     }
 
+    /**
+     * Open the BCC calculator ([BccTool]).
+     * @see BccTool
+     */
     private fun openBccTool() {
         val intent = Intent(this, BccTool::class.java)
         startActivity(intent)
     }
 
+    /**
+     * Write the currently displayed dump.
+     * @see WriteTag
+     */
     private fun writeDump() {
         val err = checkDumpAndUpdateLines()
         if (err != 0) {
@@ -621,6 +692,11 @@ class DumpEditor : BasicActivity() {
         startActivity(intent)
     }
 
+    /**
+     * Compare the currently displayed dump with another dump using
+     * the [DiffTool].
+     * @see DiffTool
+     */
     private fun diffDump() {
         val err = checkDumpAndUpdateLines()
         if (err != 0) {
@@ -632,6 +708,13 @@ class DumpEditor : BasicActivity() {
         startActivity(intent)
     }
 
+    /**
+     * Share a dump file as "file://" stream resource (e.g. as e-mail attachment).
+     * A dialog will be displayed in which the user can choose between apps
+     * that are willing to handle the dump. For sharing, the dump will be
+     * saved as temporary file.
+     * @see saveDumpToTemp
+     */
     private fun shareDump() {
         val file = saveDumpToTemp()
         if (file == null || !file.exists() || file.isDirectory) {
@@ -640,6 +723,11 @@ class DumpEditor : BasicActivity() {
         Common.shareTextFile(this, file)
     }
 
+    /**
+     * Export the dump using the [ImportExportTool]. For exporting, the dump
+     * will be saved as temporary file.
+     * @see saveDumpToTemp
+     */
     private fun exportDump() {
         val file = saveDumpToTemp()
         if (file == null || !file.exists() || file.isDirectory) {
@@ -651,6 +739,10 @@ class DumpEditor : BasicActivity() {
         startActivity(intent)
     }
 
+    /**
+     * Copy all sectors as a string to the clipboard, maintaining newlines
+     * between all blocks.
+     */
     private fun copyAllSectorsToClipboard() {
         val err = checkDumpAndUpdateLines()
         if (err != 0) {
@@ -671,6 +763,11 @@ class DumpEditor : BasicActivity() {
         Common.copyToClipboard(dumpString.toString(), this, true)
     }
 
+    /**
+     * The dump will be checked and stored in the [Common.TMP_DIR] directory.
+     * @return The temporary dump file.
+     * @see Common.TMP_DIR
+     */
     private fun saveDumpToTemp(): File? {
         val err = checkDumpAndUpdateLines()
         if (err != 0) {
@@ -694,6 +791,13 @@ class DumpEditor : BasicActivity() {
         return file
     }
 
+    /**
+     * Check if it is a valid dump ([checkDumpAndUpdateLines]),
+     * extract all keys from the current dump, create a file name suggestion
+     * and call [saveFile].
+     * @see checkDumpAndUpdateLines
+     * @see saveFile
+     */
     private fun saveKeys() {
         val err = checkDumpAndUpdateLines()
         if (err != 0) {

@@ -132,10 +132,9 @@ data class DumpEditorUiState(
 )
 
 /**
- * Hex editor for dumps (Material 3).
- *
- * Same layout as the legacy XML version: top bar (with overflow menu), one multi-line
- * hex field per sector (colored by Key A/AC/Key B/UID/value block) and a legend.
+ * Screen of the [de.syss.MifareClassicTool.Activities.DumpEditor] activity:
+ * top bar (with overflow menu), one multi-line hex field per sector
+ * (colored by key A/AC/key B/UID/Value Block) and a legend.
  */
 @Composable
 fun DumpEditorScreen(
@@ -293,6 +292,9 @@ fun DumpEditorScreen(
     }
 }
 
+/**
+ * The entries of the menu of the dump editor.
+ */
 @Composable
 private fun DumpMenuItems(
     writeDumpEnabled: Boolean,
@@ -318,6 +320,9 @@ private fun DumpMenuItems(
     DumpMenuItem(R.string.action_show_bcc_tool, "bcc_tool", onDismiss, onAction, DumpEditorAction.BCC_TOOL)
 }
 
+/**
+ * A single entry of the menu of the dump editor.
+ */
 @Composable
 private fun DumpMenuItem(
     titleRes: Int,
@@ -337,6 +342,9 @@ private fun DumpMenuItem(
     )
 }
 
+/**
+ * The header of a sector ("Sector: X").
+ */
 @Composable
 private fun SectorHeader(number: String, accentColor: Color) {
     Text(
@@ -348,6 +356,10 @@ private fun SectorHeader(number: String, accentColor: Color) {
     )
 }
 
+/**
+ * An editable text field for the blocks of a sector, colored like
+ * the rest of the dump (UID, Value Blocks, keys, Access Conditions).
+ */
 @Composable
 private fun SectorTextField(
     sector: DumpSectorState,
@@ -386,8 +398,9 @@ private fun SectorTextField(
 }
 
 /**
- * Color the sector content like the legacy colorDataBlock()/colorSectorTrailer()
- * (first block of sector 0 = UID, last block = Key A/AC/user byte/Key B, others = value blocks).
+ * Color the blocks of a sector: the manufacturer block (first block of
+ * sector 0), Value Blocks and the sector trailer (key A, Access Conditions
+ * and key B).
  */
 private class SectorVisualTransformation(
     private val sectorNumber: String,
@@ -415,6 +428,12 @@ private class SectorVisualTransformation(
         return TransformedText(builder.toAnnotatedString(), OffsetMapping.Identity)
     }
 
+    /**
+     * Create a text with a single color.
+     * @param text The text.
+     * @param color The color of the text.
+     * @return The colored text.
+     */
     private fun annotate(text: String, color: Color): AnnotatedString =
         buildAnnotatedString {
             pushStyle(SpanStyle(color = color))
@@ -422,6 +441,11 @@ private class SectorVisualTransformation(
             pop()
         }
 
+    /**
+     * Color a sector trailer: key A, Access Conditions and key B.
+     * @param text The sector trailer (32 hex characters).
+     * @return The colored sector trailer.
+     */
     private fun trailer(text: String): AnnotatedString = buildAnnotatedString {
         pushStyle(SpanStyle(color = keyA))
         append(text.substring(0, 12))
@@ -436,6 +460,9 @@ private class SectorVisualTransformation(
     }
 }
 
+/**
+ * The color legend shown below the dump.
+ */
 @Composable
 private fun CaptionFooter(legend: List<DumpLegendEntry>) {
     Surface(
@@ -474,6 +501,9 @@ private fun CaptionFooter(legend: List<DumpLegendEntry>) {
     }
 }
 
+/**
+ * A dialog asking the user for a file name.
+ */
 @Composable
 private fun SaveFileDialog(
     dialog: SaveDumpDialogState,

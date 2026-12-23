@@ -99,8 +99,8 @@ val LocalMctDarkTheme = staticCompositionLocalOf { false }
 
 /**
  * Resolve the theme the user chose in the preferences
- * (0 = dark, 1 = light, 2 = follow system). Defaults are the same as
- * in the legacy activities: dark before Android 10, follow system after.
+ * (0 = dark, 1 = light, 2 = follow system). Default: dark before
+ * Android 10, follow system after.
  * @return True if the dark theme should be used.
  */
 @Composable

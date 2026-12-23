@@ -46,6 +46,10 @@ data class TagInfoData(
     val blockCount: String? = null
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.TagInfoTool] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun TagInfoScreen(
     tagInfo: TagInfoData?,
@@ -222,6 +226,9 @@ fun TagInfoScreen(
     }
 }
 
+/**
+ * A row with a label and a value (e.g. "UID" and the UID of the tag).
+ */
 @Composable
 private fun TagInfoRow(
     label: String,

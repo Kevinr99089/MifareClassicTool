@@ -37,9 +37,7 @@ import java.util.GregorianCalendar
 import java.util.Locale
 
 /**
- * Show and edit key files using a hybrid architecture:
- * Compose Material 3 Shell + AndroidView(AppCompatEditText) editing core.
- * Preserves legacy FileChooser intent contracts, file IO, cursor, IME, and save callbacks.
+ * Show and edit key files.
  * @author Gerhard Klostermeier
  */
 class KeyEditor : BasicActivity() {
@@ -143,6 +141,12 @@ class KeyEditor : BasicActivity() {
         }
     }
 
+    /**
+     * Count the valid keys (12 hex characters) of a key file.
+     * Empty lines and comments are ignored.
+     * @param lines The lines of the key file.
+     * @return The number of valid keys.
+     */
     private fun calculateValidKeyCount(lines: List<String>): Int {
         return lines.count { line ->
             val trimmed = line.trim()
@@ -167,6 +171,10 @@ class KeyEditor : BasicActivity() {
         outState.putStringArray("lines", mLines)
     }
 
+    /**
+     * Ask the user to save the keys if there are unsaved changes.
+     * Otherwise, close the editor.
+     */
     private fun handleBackPress() {
         if (mKeysChanged) {
             mUiState.value = mUiState.value.copy(showExitConfirmDialog = true)
@@ -175,6 +183,11 @@ class KeyEditor : BasicActivity() {
         }
     }
 
+    /**
+     * Set the state of [mKeysChanged] to false and close the
+     * editor if [mCloseAfterSuccessfulSave] is true (due to exiting
+     * with unsaved changes) after a successful save process.
+     */
     fun onSaveSuccessful() {
         if (mCloseAfterSuccessfulSave) {
             finish()
@@ -183,10 +196,21 @@ class KeyEditor : BasicActivity() {
         mUiState.value = mUiState.value.copy(hasChanges = false, fileName = mFileName)
     }
 
+    /**
+     * Set the state of [mCloseAfterSuccessfulSave] to false if
+     * there was an error (or if the user hit cancel) during the save process.
+     */
     fun onSaveFailure() {
         mCloseAfterSuccessfulSave = false
     }
 
+    /**
+     * Share a key file as "file://" stream resource (e.g. as e-mail attachment).
+     * A dialog will be displayed in which the user can choose between apps
+     * that are willing to handle the dump. For sharing, the dump will be
+     * saved as temporary file.
+     * @see saveKeysToTemp
+     */
     private fun shareKeyFile() {
         val file = saveKeysToTemp()
         if (file == null || !file.exists() || file.isDirectory) {
@@ -195,6 +219,11 @@ class KeyEditor : BasicActivity() {
         Common.shareTextFile(this, file)
     }
 
+    /**
+     * Export the keys using the [ImportExportTool]. For exporting, the dump
+     * will be saved as temporary file.
+     * @see saveKeysToTemp
+     */
     private fun exportKeys() {
         val file = saveKeysToTemp()
         if (file == null || !file.exists() || file.isDirectory) {
@@ -206,6 +235,11 @@ class KeyEditor : BasicActivity() {
         startActivity(intent)
     }
 
+    /**
+     * The keys will be checked and stored in the [Common.TMP_DIR] directory.
+     * @return The temporary key file.
+     * @see Common.TMP_DIR
+     */
     private fun saveKeysToTemp(): File? {
         if (!Common.isValidKeyFileErrorToast(checkDumpAndUpdateLines(), this)) {
             return null
@@ -227,6 +261,11 @@ class KeyEditor : BasicActivity() {
         return file
     }
 
+    /**
+     * Check if it is a valid key file
+     * ask user for a save name and then call [saveFile].
+     * @see Common.isValidKeyFileErrorToast
+     */
     private fun onSave() {
         val check = checkDumpAndUpdateLines()
         if (!Common.isValidKeyFileErrorToast(check, this)) {
@@ -238,12 +277,26 @@ class KeyEditor : BasicActivity() {
         )
     }
 
+    /**
+     * Save the keys with the file name the user entered
+     * (in the [Common.KEYS_DIR] directory).
+     * @param fileName The file name the user entered.
+     * @see saveFile
+     */
     private fun confirmSaveFile(fileName: String) {
         mUiState.value = mUiState.value.copy(showSaveDialog = false)
         val path = Common.getFile(Common.KEYS_DIR)
         saveFile(fileName, path)
     }
 
+    /**
+     * Save [mLines] to a file. Makes also sure not to overwrite a
+     * standard key file.
+     * @param fileName Name of the key file.
+     * @param path Path of where to save the key file.
+     * If the file already exists, the user can choose to overwrite it
+     * or to append to it ([de.syss.MifareClassicTool.ui.components.MctSaveConflictDialog]).
+     */
     private fun saveFile(fileName: String?, path: File) {
         if (fileName.isNullOrEmpty() || fileName.contains("/")) {
             Toast.makeText(this, R.string.info_invalid_file_name, Toast.LENGTH_LONG).show()
@@ -301,6 +354,9 @@ class KeyEditor : BasicActivity() {
         }
     }
 
+    /**
+     * Remove duplicates (keys) from key file.
+     */
     private fun removeDuplicates() {
         if (Common.isValidKeyFileErrorToast(checkDumpAndUpdateLines(), this)) {
             val currentLines = mLines ?: return
@@ -328,6 +384,10 @@ class KeyEditor : BasicActivity() {
         }
     }
 
+    /**
+     * Update the user input field for keys with the given lines.
+     * @param lines The lines to set for the keys edit text.
+     */
     private fun setKeyArrayAsText(lines: Array<String>) {
         val s = System.getProperty("line.separator") ?: "\n"
         val keyText = lines.joinToString(s)
@@ -339,6 +399,18 @@ class KeyEditor : BasicActivity() {
         }
     }
 
+    /**
+     * Check if the user input is a valid key file, convert all keys
+     * to upper case and update [mLines] and [mKeys].
+     * Return values should be compliant to
+     * [Common.isValidKeyFileErrorToast].
+     * @return
+     * - 0 - All O.K.
+     * - 1 - There is no key.
+     * - 2 - At least one key has invalid characters (not hex).
+     * - 3 - At least one key has not 6 byte (12 chars).
+     * @see Common.isValidKeyFile
+     */
     private fun checkDumpAndUpdateLines(): Int {
         val editorContent = mKeys?.text ?: return 1
         val editorText = editorContent.toString()

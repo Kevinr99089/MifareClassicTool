@@ -61,6 +61,11 @@ private data class StatusToneColors(
     val onAccent: Color
 )
 
+/**
+ * Get the container and content colors of a [StatusTone].
+ * @param tone The tone of the status card.
+ * @return The colors to use.
+ */
 @Composable
 private fun statusToneColors(tone: StatusTone): StatusToneColors {
     val dark = LocalMctDarkTheme.current

@@ -39,9 +39,8 @@ import de.syss.MifareClassicTool.ui.theme.MctThemeSettings
 import java.util.Arrays
 
 /**
- * Preferences Activity (Compose Material 3 UI).
- * 100% backward compatible with MCT's [Preference] keys, SharedPreferences,
- * language configuration, and night mode switching.
+ * This view will let the user edit global preferences.
+ * @author Gerhard Klostermeier
  */
 class Preferences : BasicActivity() {
 
@@ -117,6 +116,9 @@ class Preferences : BasicActivity() {
         }
     }
 
+    /**
+     * Load the current preferences ([Common.getPreferences]) and show them.
+     */
     private fun loadInitialPreferences() {
         val pref = Common.getPreferences()
         val autoReconnect = pref.getBoolean(Preference.AutoReconnect.toString(), false)
@@ -165,6 +167,10 @@ class Preferences : BasicActivity() {
         )
     }
 
+    /**
+     * Save the preferences (to the application context,
+     * [Common.getPreferences]).
+     */
     private fun savePreferences() {
         val state = mUiState.value
 
@@ -240,14 +246,23 @@ class Preferences : BasicActivity() {
         finish()
     }
 
+    /**
+     * Show information on the "auto reconnect" preference.
+     */
     private fun showAutoReconnectInfo() {
         mInfoDialog.value = InfoDialog.AutoReconnect
     }
 
+    /**
+     * Show information on the "use custom sector count" preference.
+     */
     private fun showCustomSectorCountInfo() {
         mInfoDialog.value = InfoDialog.CustomSectorCount
     }
 
+    /**
+     * Show information on the "retry authentication" preference.
+     */
     private fun showRetryAuthenticationInfo() {
         mInfoDialog.value = InfoDialog.RetryAuthentication
     }

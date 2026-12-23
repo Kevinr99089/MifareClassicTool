@@ -39,9 +39,8 @@ import java.util.ArrayList
 import java.util.Collections
 
 /**
- * Create a key map with the [KeyMapCreator] and then read the tag.
- * The Compose shell only displays progress and failure text. Tag IO, the worker
- * thread, the Handler and the DumpEditor result contract stay unchanged.
+ * Create a key map with the [KeyMapCreator] and then
+ * read the tag.
  * @author Gerhard Klostermeier
  */
 class ReadTag : AppCompatActivity() {
@@ -153,6 +152,9 @@ class ReadTag : AppCompatActivity() {
         worker.start()
     }
 
+    /**
+     * Stop the reading process and close the activity.
+     */
     private fun cancelAndFinish() {
         if (mFinished) {
             return
@@ -195,6 +197,10 @@ class ReadTag : AppCompatActivity() {
         finish()
     }
 
+    /**
+     * Show an error message if the tag could not be read.
+     * @param message The error message.
+     */
     private fun showFailure(message: String) {
         mUiState.value = ReadTagUiState(
             phase = ReadTagPhase.FAILED,

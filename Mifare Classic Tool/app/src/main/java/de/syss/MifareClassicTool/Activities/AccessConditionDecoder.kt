@@ -31,8 +31,12 @@ import de.syss.MifareClassicTool.ui.accesscondition.TrailerAcPermission
 import de.syss.MifareClassicTool.ui.theme.MctTheme
 
 /**
- * Display the MIFARE Access Conditions in a human readable table.
- * Retains BasicActivity NFC foreground dispatch and Intent EXTRA_AC data format.
+ * Display the MIFARE Access Conditions in a way a user can read.
+ * NXP has PDFs describing what access conditions are.
+ * Google something like "nxp MIFARE classic access conditions",
+ * if you want to have a closer look.
+ * This Activity will be shown from the [DumpEditor], if the user
+ * clicks the corresponding menu item.
  * @author Gerhard Klostermeier
  */
 class AccessConditionDecoder : BasicActivity() {
@@ -100,6 +104,13 @@ class AccessConditionDecoder : BasicActivity() {
         }
     }
 
+    /**
+     * Decode the Access Conditions of the data blocks of a sector.
+     * @param acMatrix Matrix of access conditions bits (see [Common.acBytesToACMatrix]).
+     * @param hasMoreThan4Blocks True if the sector has more than 4 blocks
+     * (sectors 32-39 of a MIFARE Classic 4K tag).
+     * @return The permissions of the data blocks (or block groups).
+     */
     private fun decodeBlocks(acMatrix: Array<ByteArray>, hasMoreThan4Blocks: Boolean): List<BlockAcPermission> {
         val isKeyBReadable = Common.isKeyBReadable(
             acMatrix[0][3], acMatrix[1][3], acMatrix[2][3]
@@ -128,6 +139,11 @@ class AccessConditionDecoder : BasicActivity() {
         return blocks
     }
 
+    /**
+     * Decode the Access Conditions of the sector trailer of a sector.
+     * @param acMatrix Matrix of access conditions bits (see [Common.acBytesToACMatrix]).
+     * @return The permissions for key A, the Access Condition bits and key B.
+     */
     private fun decodeTrailer(acMatrix: Array<ByteArray>): List<TrailerAcPermission> {
         val c1 = acMatrix[0][3]
         val c2 = acMatrix[1][3]
@@ -152,6 +168,17 @@ class AccessConditionDecoder : BasicActivity() {
         )
     }
 
+    /**
+     * Get a text describing which key is needed for an operation.
+     * @param c1 Access Condition bit "C1".
+     * @param c2 Access Condition bit "C2".
+     * @param c3 Access Condition bit "C3".
+     * @param op The operation you want to perform.
+     * @param isSectorTrailer True if it is a Sector Trailer, False otherwise.
+     * @param isKeyBReadable True if key B is readable, False otherwise.
+     * @return A text like "Key A", "Key B", "Key A|B" or "never".
+     * @see Common.getOperationRequirements
+     */
     private fun getPermissionText(
         c1: Byte,
         c2: Byte,

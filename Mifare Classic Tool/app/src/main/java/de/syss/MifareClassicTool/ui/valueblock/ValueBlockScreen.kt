@@ -49,6 +49,10 @@ import de.syss.MifareClassicTool.ui.components.MctTopAppBar
 import java.nio.ByteBuffer
 import java.util.Locale
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.ValueBlockTool] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun ValueBlockScreen(
     onBackClick: () -> Unit

@@ -67,6 +67,10 @@ data class CloneUidUiState(
     val statusLogs: List<String> = emptyList()
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.CloneUidTool] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun CloneUidScreen(
     state: CloneUidUiState,

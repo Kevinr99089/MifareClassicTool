@@ -23,9 +23,8 @@ import de.syss.MifareClassicTool.ui.theme.MctTheme
 import de.syss.MifareClassicTool.ui.valueblock.ValueBlockScreen
 
 /**
- * Decode MIFARE Classic Value Blocks from their hex format to an integer
- * and vice versa using Jetpack Compose Material 3.
- * Retains BasicActivity NFC lifecycle and hardware contract.
+ * Decode MIFARE Classic Value Blocks from their hex format
+ * to an integer and vice versa.
  * @author Gerhard Klostermeier
  */
 class ValueBlockTool : BasicActivity() {

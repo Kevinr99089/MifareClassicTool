@@ -29,6 +29,10 @@ import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.R
 import de.syss.MifareClassicTool.ui.components.MctTopAppBar
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.HexToAscii] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun HexToAsciiScreen(
     dump: Array<String>?,

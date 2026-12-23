@@ -56,6 +56,10 @@ import de.syss.MifareClassicTool.ui.components.MctSectionCard
 import de.syss.MifareClassicTool.ui.components.MctTopAppBar
 import java.util.Locale
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.AccessConditionTool] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun AccessConditionScreen(
     onBackClick: () -> Unit

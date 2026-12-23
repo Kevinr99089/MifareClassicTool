@@ -681,6 +681,11 @@ class ImportExportTool : BasicActivity() {
         mActivityResults.launch(exportIntent, context)
     }
 
+    /**
+     * Show Android's generic file chooser and let the user
+     * pick the file to import from.
+     * @see onResult
+     */
     private fun showImportFileChooser() {
         val importIntent = Intent()
         importIntent.type = "*/*"

@@ -23,8 +23,7 @@ import de.syss.MifareClassicTool.ui.bcc.BccScreen
 import de.syss.MifareClassicTool.ui.theme.MctTheme
 
 /**
- * Calculate the BCC value of a given UID using Jetpack Compose + Material 3.
- * Retains BasicActivity NFC lifecycle and hardware contract.
+ * Calculate the BCC value of a given UID.
  * @author Gerhard Klostermeier
  */
 class BccTool : BasicActivity() {

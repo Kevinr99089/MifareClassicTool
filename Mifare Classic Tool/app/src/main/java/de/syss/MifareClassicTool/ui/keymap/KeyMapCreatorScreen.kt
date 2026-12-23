@@ -64,6 +64,10 @@ data class KeyMapCreatorUiState(
     val saveRangeAsDefault: Boolean = false
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.KeyMapCreator] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun KeyMapCreatorScreen(
     state: KeyMapCreatorUiState,

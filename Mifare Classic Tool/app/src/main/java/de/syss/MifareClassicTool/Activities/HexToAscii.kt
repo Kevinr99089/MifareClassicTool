@@ -23,9 +23,10 @@ import de.syss.MifareClassicTool.ui.hextoascii.HexToAsciiScreen
 import de.syss.MifareClassicTool.ui.theme.MctTheme
 
 /**
- * Display a (hex) dump as 7-Bit US-ASCII using Jetpack Compose Material 3.
- * Retains BasicActivity NFC lifecycle and hardware contract.
- * @author Gerhard Klostermeier
+ * Display a (hex) dump as 7-Bit US-ASCII.
+ * This Activity will be shown from the [DumpEditor], if the user
+ * clicks the corresponding menu item.
+ * @author user Gerhard Klostermeier
  */
 class HexToAscii : BasicActivity() {
 

@@ -45,6 +45,10 @@ data class UidLogItem(
     val rawLine: String
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.UidLogTool] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun UidLogScreen(
     logEntries: List<UidLogItem>,

@@ -80,6 +80,10 @@ data class DiffToolUiState(
     val sectors: List<DiffSectorItem> = emptyList()
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.DiffTool] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun DiffToolScreen(
     state: DiffToolUiState,
@@ -284,26 +288,26 @@ fun DiffToolScreen(
                                         when {
                                             sector.isOnlyInDump1 -> {
                                                 SectorBadge(
-                                    stringResource(R.string.diff_only_in_dump1),
-                                    Color(0xFFFFCCBC), Color(0xFFD84315)
+                                                    stringResource(R.string.diff_only_in_dump1),
+                                                    Color(0xFFFFCCBC), Color(0xFFD84315)
                                                 )
                                             }
                                             sector.isOnlyInDump2 -> {
                                                 SectorBadge(
-                                    stringResource(R.string.diff_only_in_dump2),
-                                    Color(0xFFFFCCBC), Color(0xFFD84315)
+                                                    stringResource(R.string.diff_only_in_dump2),
+                                                    Color(0xFFFFCCBC), Color(0xFFD84315)
                                                 )
                                             }
                                             sector.isIdentical -> {
                                                 SectorBadge(
-                                    stringResource(R.string.diff_identical),
-                                    Color(0xFFC8E6C9), Color(0xFF2E7D32)
+                                                    stringResource(R.string.diff_identical),
+                                                    Color(0xFFC8E6C9), Color(0xFF2E7D32)
                                                 )
                                             }
                                             else -> {
                                                 SectorBadge(
-                                    pluralStringResource(R.plurals.diff_n_changes, sector.diffCount, sector.diffCount),
-                                    Color(0xFFFFCDD2), Color(0xFFC62828)
+                                                    pluralStringResource(R.plurals.diff_n_changes, sector.diffCount, sector.diffCount),
+                                                    Color(0xFFFFCDD2), Color(0xFFC62828)
                                                 )
                                             }
                                         }
@@ -346,6 +350,9 @@ fun DiffToolScreen(
     }
 }
 
+/**
+ * A small colored badge with a text (e.g. "identical" or "only in dump 1").
+ */
 @Composable
 private fun SectorBadge(text: String, bgColor: Color, textColor: Color) {
     Box(
@@ -362,6 +369,9 @@ private fun SectorBadge(text: String, bgColor: Color, textColor: Color) {
     }
 }
 
+/**
+ * Show a block of both dumps and the differences between them.
+ */
 @Composable
 private fun BlockDiffView(block: DiffBlockItem) {
     Surface(
@@ -413,6 +423,9 @@ private fun BlockDiffView(block: DiffBlockItem) {
     }
 }
 
+/**
+ * A row with a label and hex data in a monospace font.
+ */
 @Composable
 private fun DiffMonospaceRow(
     prefix: String,
@@ -448,6 +461,9 @@ private fun DiffMonospaceRow(
     )
 }
 
+/**
+ * A row marking the differing characters of a block ("X").
+ */
 @Composable
 private fun DiffMaskRow(
     prefix: String,

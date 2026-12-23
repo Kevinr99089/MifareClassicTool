@@ -51,6 +51,10 @@ import de.syss.MifareClassicTool.Common
 import de.syss.MifareClassicTool.R
 import java.util.Locale
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.BccTool] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BccScreen(

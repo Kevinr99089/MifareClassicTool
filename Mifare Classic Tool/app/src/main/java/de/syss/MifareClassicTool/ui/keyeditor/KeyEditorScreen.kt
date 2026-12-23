@@ -64,6 +64,10 @@ data class KeyEditorUiState(
     val showExitConfirmDialog: Boolean = false
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.KeyEditor] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun KeyEditorScreen(
     state: KeyEditorUiState,

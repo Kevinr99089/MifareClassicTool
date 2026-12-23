@@ -59,6 +59,10 @@ data class FileChooserUiState(
     val selectedFileName: String? = null
 )
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.FileChooser] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ */
 @Composable
 fun FileChooserScreen(
     state: FileChooserUiState,

@@ -32,7 +32,6 @@ import java.util.Collections
 
 /**
  * Tool to display and share the UIDs of previously detected tags.
- * Retains BasicActivity NFC foreground dispatch and uid.log file operations.
  * @author Gerhard Klostermeier
  * @see Common.treatAsNewTag
  * @see Common.logUid
@@ -73,6 +72,10 @@ class UidLogTool : BasicActivity() {
         updateUidLog()
     }
 
+    /**
+     * Get the UID log file.
+     * @return The UID log file [Common.UID_LOG_FILE].
+     */
     private fun getLogFile(): File {
         return Common.getFile(Common.UID_LOG_FILE)
     }

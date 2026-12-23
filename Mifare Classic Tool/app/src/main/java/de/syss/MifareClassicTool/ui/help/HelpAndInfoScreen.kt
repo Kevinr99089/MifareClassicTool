@@ -20,6 +20,11 @@ import androidx.compose.ui.viewinterop.AndroidView
 import de.syss.MifareClassicTool.R
 import de.syss.MifareClassicTool.ui.components.MctTopAppBar
 
+/**
+ * Screen of the [de.syss.MifareClassicTool.Activities.HelpAndInfo] activity. It only shows the given state and
+ * reports the user actions to the activity.
+ * The help page itself is shown in a WebView.
+ */
 @Composable
 fun HelpAndInfoScreen(
     onBackClick: () -> Unit

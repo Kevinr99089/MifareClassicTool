@@ -23,9 +23,8 @@ import de.syss.MifareClassicTool.ui.accesscondition.AccessConditionScreen
 import de.syss.MifareClassicTool.ui.theme.MctTheme
 
 /**
- * Decode MIFARE Classic Access Conditions from their hex format to a more human readable
- * format and vice versa using Jetpack Compose Material 3.
- * Retains BasicActivity NFC lifecycle and hardware contract.
+ * Decode MIFARE Classic Access Conditions from their hex format
+ * to a more human readable format and vice versa.
  * @author Gerhard Klostermeier
  */
 class AccessConditionTool : BasicActivity() {

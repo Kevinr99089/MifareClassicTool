@@ -232,6 +232,10 @@ class KeyMapCreator : BasicActivity() {
         mUiState.value = mUiState.value.copy(keyFiles = choices)
     }
 
+    /**
+     * Select or deselect all key files.
+     * @param allOrNone True for selecting all, False for none.
+     */
     private fun selectKeyFiles(allOrNone: Boolean) {
         if (mWorkerBusy) {
             return
@@ -241,6 +245,11 @@ class KeyMapCreator : BasicActivity() {
         )
     }
 
+    /**
+     * Select or unselect a key file for the mapping process.
+     * @param name The name of the key file.
+     * @param checked True to select the key file, False to unselect it.
+     */
     private fun toggleKeyFile(name: String, checked: Boolean) {
         if (mWorkerBusy) {
             return
@@ -252,6 +261,12 @@ class KeyMapCreator : BasicActivity() {
         )
     }
 
+    /**
+     * Inform the worker thread from [createKeyMap]
+     * to stop creating the key map. If the thread is already
+     * informed or does not exists this button will finish the activity.
+     * @see createKeyMap
+     */
     private fun onCancelCreateKeyMap() {
         if (mIsCreatingKeyMap) {
             mIsCreatingKeyMap = false
@@ -262,6 +277,17 @@ class KeyMapCreator : BasicActivity() {
         }
     }
 
+    /**
+     * Create a key map and save it to
+     * [Common.setKeyMap].
+     * For doing so it uses other methods (
+     * [createKeyMap],
+     * [keyMapCreated]).
+     * If [Preference.SaveLastUsedKeyFiles] is active, this will also
+     * save the selected key files.
+     * @see createKeyMap
+     * @see keyMapCreated
+     */
     private fun onCreateKeyMap() {
         if (mWorkerBusy) {
             return
@@ -356,6 +382,15 @@ class KeyMapCreator : BasicActivity() {
         }
     }
 
+    /**
+     * Triggered by [onCreateKeyMap] this
+     * method starts a worker thread that first creates a key map and then
+     * calls [keyMapCreated].
+     * It also updates the progress bar in the UI thread.
+     * @param reader A connected [MCReader].
+     * @see onCreateKeyMap
+     * @see keyMapCreated
+     */
     private fun createKeyMap(reader: MCReader, context: Context) {
         Thread {
             try {
@@ -411,6 +446,16 @@ class KeyMapCreator : BasicActivity() {
         }.start()
     }
 
+    /**
+     * Triggered by [createKeyMap], this method
+     * sets the result code to [Activity.RESULT_OK],
+     * saves the created key map to
+     * [Common.setKeyMap]
+     * and finishes this Activity.
+     * @param reader A [MCReader].
+     * @see createKeyMap
+     * @see onCreateKeyMap
+     */
     private fun keyMapCreated(reader: MCReader) {
         val keyMap = reader.getKeyMap()
         if (keyMap == null || keyMap.isEmpty()) {
@@ -423,6 +468,11 @@ class KeyMapCreator : BasicActivity() {
         }
     }
 
+    /**
+     * Show a dialog which lets the user choose the key mapping range.
+     * If intended, save the mapping range as default
+     * (using [saveMappingRange]).
+     */
     private fun openRangeDialog() {
         if (mIsCreatingKeyMap || !mSectorChooserEnabled) {
             return
@@ -439,6 +489,10 @@ class KeyMapCreator : BasicActivity() {
         )
     }
 
+    /**
+     * Check the mapping range entered by the user and apply it.
+     * If intended, save the mapping range as default (using [saveMappingRange]).
+     */
     private fun confirmRange() {
         val state = mUiState.value
         var txtFrom = "$DEFAULT_SECTOR_RANGE_FROM"
@@ -470,6 +524,10 @@ class KeyMapCreator : BasicActivity() {
         }
     }
 
+    /**
+     * Use all sectors of the tag as mapping range.
+     * If intended, save this as default (using [saveMappingRange]).
+     */
     private fun applyAllSectors() {
         val save = mUiState.value.saveRangeAsDefault
         mUiState.value = mUiState.value.copy(
@@ -481,6 +539,11 @@ class KeyMapCreator : BasicActivity() {
         }
     }
 
+    /**
+     * Helper method to save the mapping rage as default.
+     * @param from Start of the mapping range.
+     * @param to End of the mapping range.
+     */
     private fun saveMappingRange(from: String, to: String) {
         getPreferences(Context.MODE_PRIVATE).edit {
             putString("default_mapping_range_from", from)
